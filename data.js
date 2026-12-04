@@ -1,0 +1,128 @@
+/* بيانات حصن: كل أداة بترخيصها ورابطها الرسمي كما ظهرا في مصدرها يوم 2026-12-04 */
+const LAYERS = [
+  {id:"identity", n:"الهوية وكلمات المرور", short:"هوية"},
+  {id:"crypto", n:"تشفير الأقراص والبيانات", short:"تشفير"},
+  {id:"network", n:"الشبكة والجدار الناري", short:"شبكة"},
+  {id:"endpoint", n:"الأجهزة والبرمجيات الخبيثة", short:"أجهزة"},
+  {id:"monitor", n:"المراقبة والكشف", short:"مراقبة"},
+  {id:"backup", n:"النسخ الاحتياطي والاستعادة", short:"نسخ"},
+  {id:"comms", n:"الاتصال الآمن", short:"اتصال"}
+];
+const TOOLS = {
+  keepassxc:{n:"KeePassXC",l:"identity",lic:"GPL-3.0",url:"https://keepassxc.org/",src:"https://github.com/keepassxreboot/keepassxc",d:"مدير كلمات مرور يحفظ القاعدة في ملف مشفّر على جهازك، بلا سحابة وبلا إعلانات حسب موقعه."},
+  vaultwarden:{n:"Vaultwarden",l:"identity",lic:"AGPL-3.0",url:"https://github.com/dani-garcia/vaultwarden",src:"https://github.com/dani-garcia/vaultwarden",d:"خادم غير رسمي متوافق مع عملاء Bitwarden، مكتوب بلغة Rust. تستضيفه أنت لمشاركة كلمات المرور داخل الفريق."},
+  aegis:{n:"Aegis Authenticator",l:"identity",lic:"GPL-3.0",url:"https://getaegis.app",src:"https://github.com/beemdevelopment/Aegis",d:"تطبيق أندرويد حر ومفتوح المصدر لإدارة رموز التحقق بخطوتين."},
+  keycloak:{n:"Keycloak",l:"identity",lic:"Apache-2.0",url:"https://www.keycloak.org",src:"https://github.com/keycloak/keycloak",d:"إدارة هويات ووصول مفتوحة المصدر للتطبيقات والخدمات، تعطي دخولاً موحداً."},
+  authelia:{n:"Authelia",l:"identity",lic:"Apache-2.0",url:"https://www.authelia.com",src:"https://github.com/authelia/authelia",d:"بوابة دخول موحد وتحقق متعدد العوامل أمام تطبيقات الويب."},
+  veracrypt:{n:"VeraCrypt",l:"crypto",lic:"Apache-2.0 و TrueCrypt License 3.0",url:"https://veracrypt.jp",src:"https://github.com/veracrypt/VeraCrypt",d:"تشفير الأقراص والأقسام على ويندوز وماك ولينكس، مبني على TrueCrypt 7.1a."},
+  cryptomator:{n:"Cryptomator",l:"crypto",lic:"GPL-3.0",url:"https://cryptomator.org",src:"https://github.com/cryptomator/cryptomator",d:"تشفير من جهة العميل للملفات قبل أن تصل إلى التخزين السحابي."},
+  age:{n:"age",l:"crypto",lic:"BSD-3-Clause",url:"https://age-encryption.org",src:"https://github.com/FiloSottile/age",d:"أداة تشفير ملفات بسيطة بمفاتيح صغيرة وبلا خيارات إعداد معقدة."},
+  opnsense:{n:"OPNsense",l:"network",lic:"BSD-2-Clause",url:"https://opnsense.org/",src:"https://github.com/opnsense/core",d:"نظام جدار ناري وتوجيه بواجهة ويب."},
+  pfsense:{n:"pfSense CE",l:"network",lic:"Apache-2.0",url:"http://www.pfsense.org",src:"https://github.com/pfsense/pfsense",d:"نظام جدار ناري وتوجيه (نسخة المجتمع). بديل لـ OPNsense، اختر واحداً منهما."},
+  wireguard:{n:"WireGuard",l:"network",lic:"GPL-2.0",url:"https://www.wireguard.com",src:"https://github.com/WireGuard/wireguard-tools",d:"نفق VPN بسيط للوصول عن بعد إلى الشبكة الداخلية."},
+  fail2ban:{n:"Fail2ban",l:"network",lic:"GPL (انظر ملف COPYING)",url:"http://www.fail2ban.org",src:"https://github.com/fail2ban/fail2ban",d:"خدمة تحظر العناوين التي تكرر فشل تسجيل الدخول."},
+  crowdsec:{n:"CrowdSec",l:"network",lic:"MIT",url:"https://docs.crowdsec.net",src:"https://github.com/crowdsecurity/crowdsec",d:"كشف ومنع تسلل مفتوح المصدر مع قائمة حظر جماعية لعناوين IP الخبيثة."},
+  pihole:{n:"Pi-hole",l:"network",lic:"EUPL (الاتحاد الأوروبي)",url:"https://pi-hole.net",src:"https://github.com/pi-hole/pi-hole",d:"حجب نطاقات الإعلانات والمواقع غير المرغوبة على مستوى DNS للشبكة كلها."},
+  clamav:{n:"ClamAV",l:"endpoint",lic:"GPL-2.0",url:"https://www.clamav.net/",src:"https://github.com/Cisco-Talos/clamav",d:"محرك مضاد فيروسات مفتوح المصدر تطوره Cisco Talos."},
+  yara:{n:"YARA",l:"endpoint",lic:"BSD-3-Clause",url:"https://virustotal.github.io/yara/",src:"https://github.com/VirusTotal/yara",d:"مطابقة أنماط لتعريف عينات البرمجيات الخبيثة بقواعد تكتبها بنفسك."},
+  osquery:{n:"osquery",l:"endpoint",lic:"Apache-2.0 أو GPL-2.0 (تختار)",url:"https://osquery.io",src:"https://github.com/osquery/osquery",d:"يعرض حالة نظام التشغيل كجداول تستعلم عنها بلغة SQL، مفيد لجرد الأجهزة والبرامج."},
+  lynis:{n:"Lynis",l:"endpoint",lic:"GPL-3.0",url:"https://cisofy.com/lynis/",src:"https://github.com/CISOfy/lynis",d:"تدقيق أمني وتقوية لأنظمة لينكس وماك ويونكس، بلا وكيل وبلا تثبيت إلزامي."},
+  ublock:{n:"uBlock Origin",l:"endpoint",lic:"GPL-3.0",url:"https://github.com/gorhill/uBlock",src:"https://github.com/gorhill/uBlock",d:"مانع محتوى لمتصفحات Chromium وFirefox يقلل الإعلانات الخبيثة."},
+  wazuh:{n:"Wazuh",l:"monitor",lic:"AGPL-3.0 و GPL-2.0 حسب المكوّن",url:"https://wazuh.com/",src:"https://github.com/wazuh/wazuh",d:"منصة XDR وSIEM مفتوحة المصدر لحماية الأجهزة وأحمال السحابة."},
+  suricata:{n:"Suricata",l:"monitor",lic:"GPL-2.0",url:"https://suricata.io",src:"https://github.com/OISF/suricata",d:"محرك كشف ومنع تسلل شبكي ومراقبة أمن الشبكة."},
+  zeek:{n:"Zeek",l:"monitor",lic:"BSD",url:"https://www.zeek.org",src:"https://github.com/zeek/zeek",d:"إطار تحليل حركة الشبكة، يسجل ما جرى على الشبكة بتفصيل."},
+  uptimekuma:{n:"Uptime Kuma",l:"monitor",lic:"MIT",url:"https://uptime.kuma.pet",src:"https://github.com/louislam/uptime-kuma",d:"مراقبة ذاتية الاستضافة لتوفر المواقع والخدمات مع تنبيهات."},
+  openvas:{n:"Greenbone / OpenVAS",l:"monitor",lic:"GPL-2.0",url:"https://greenbone.github.io/docs/",src:"https://github.com/greenbone/openvas-scanner",d:"مكوّن الفحص في Greenbone Community Edition لاكتشاف الثغرات المعروفة."},
+  zap:{n:"ZAP",l:"monitor",lic:"Apache-2.0",url:"https://www.zaproxy.org",src:"https://github.com/zaproxy/zaproxy",d:"فحص أمان تطبيقات الويب، لموقعك أنت فقط."},
+  restic:{n:"restic",l:"backup",lic:"BSD-2-Clause",url:"https://restic.net",src:"https://github.com/restic/restic",d:"برنامج نسخ احتياطي سريع وآمن وفعال."},
+  borg:{n:"BorgBackup",l:"backup",lic:"BSD",url:"https://www.borgbackup.org/",src:"https://github.com/borgbackup/borg",d:"أرشفة بإزالة التكرار وضغط وتشفير موثق."},
+  kopia:{n:"Kopia",l:"backup",lic:"Apache-2.0",url:"https://kopia.io",src:"https://github.com/kopia/kopia",d:"نسخ احتياطي متعدد المنصات وتزايدي بتشفير من طرف لطرف، بواجهة سطر أوامر وواجهة رسومية."},
+  signal:{n:"Signal",l:"comms",lic:"AGPL-3.0",url:"https://signal.org",src:"https://github.com/signalapp/Signal-Android",d:"تطبيق مراسلة خاص."},
+  element:{n:"Element (Matrix)",l:"comms",lic:"AGPL-3.0",url:"https://element.io",src:"https://github.com/element-hq/element-web",d:"عميل ويب لشبكة Matrix للتواصل والتعاون، يمكن ربطه بخادم تديره."},
+  jitsi:{n:"Jitsi Meet",l:"comms",lic:"Apache-2.0",url:"https://jitsi.org/meet",src:"https://github.com/jitsi/jitsi-meet",d:"اجتماعات فيديو يمكن استضافتها بنفسك أو تضمينها."},
+  nextcloud:{n:"Nextcloud",l:"comms",lic:"AGPL-3.0",url:"https://nextcloud.com",src:"https://github.com/nextcloud/server",d:"خادم ملفات وتعاون تستضيفه ليبقى ملفاتك عندك."}
+};
+/* c = أساسي، o = اختياري */
+const PROFILES = {
+  personal:{n:"جهاز شخصي",desc:"حاسوب أو هاتف لشخص واحد.",m:{
+    identity:{c:["keepassxc","aegis"],o:[]},
+    crypto:{c:["veracrypt"],o:["cryptomator","age"]},
+    network:{c:[],o:["wireguard","pihole"]},
+    endpoint:{c:["clamav","ublock"],o:["lynis"]},
+    monitor:{c:[],o:[]},
+    backup:{c:["kopia"],o:["restic","borg"]},
+    comms:{c:["signal"],o:["element"]}}},
+  company:{n:"شركة صغيرة",desc:"فريق من 3 إلى 50 شخصاً بأجهزة وشبكة مكتبية.",m:{
+    identity:{c:["vaultwarden","aegis"],o:["keepassxc","authelia","keycloak"]},
+    crypto:{c:["veracrypt","cryptomator"],o:["age"]},
+    network:{c:["opnsense","wireguard"],o:["pfsense","crowdsec","pihole"]},
+    endpoint:{c:["clamav","osquery","ublock"],o:["lynis","yara"]},
+    monitor:{c:["wazuh","uptimekuma"],o:["suricata","openvas","zeek"]},
+    backup:{c:["restic","kopia"],o:["borg"]},
+    comms:{c:["signal","nextcloud"],o:["element","jitsi"]}}},
+  clinic:{n:"عيادة أو مركز طبي",desc:"سجلات مرضى على أجهزة العيادة، وفريق صغير.",m:{
+    identity:{c:["vaultwarden","aegis"],o:["keepassxc","authelia"]},
+    crypto:{c:["veracrypt","cryptomator","age"],o:[]},
+    network:{c:["opnsense","wireguard"],o:["pfsense","crowdsec","pihole"]},
+    endpoint:{c:["clamav","osquery","ublock"],o:["lynis","yara"]},
+    monitor:{c:["wazuh","uptimekuma"],o:["suricata","openvas"]},
+    backup:{c:["restic","kopia","borg"],o:[]},
+    comms:{c:["signal","nextcloud"],o:["element","jitsi"]}}},
+  server:{n:"خادم",desc:"خادم لينكس أو أكثر يشغل خدمات داخلية أو عامة.",m:{
+    identity:{c:["keepassxc","aegis"],o:["keycloak","authelia","vaultwarden"]},
+    crypto:{c:["age","veracrypt"],o:[]},
+    network:{c:["wireguard","fail2ban","crowdsec"],o:["opnsense","pfsense"]},
+    endpoint:{c:["lynis","osquery","clamav"],o:["yara"]},
+    monitor:{c:["wazuh","uptimekuma","openvas"],o:["suricata","zeek"]},
+    backup:{c:["restic","borg"],o:["kopia"]},
+    comms:{c:["signal"],o:["element"]}}},
+  website:{n:"موقع أو تطبيق ويب",desc:"موقع عام بقاعدة بيانات أو لوحة إدارة.",m:{
+    identity:{c:["keepassxc","aegis"],o:["authelia","keycloak"]},
+    crypto:{c:["age"],o:["veracrypt"]},
+    network:{c:["crowdsec","fail2ban","wireguard"],o:[]},
+    endpoint:{c:["lynis"],o:["clamav"]},
+    monitor:{c:["zap","uptimekuma"],o:["openvas","wazuh"]},
+    backup:{c:["restic","kopia"],o:["borg"]},
+    comms:{c:["signal"],o:[]}}}
+};
+/* خيارات تضيف أدوات أساسية */
+const OPTIONS = {
+  server:{n:"عندي خادم أستضيفه بنفسي",add:{network:["fail2ban"],endpoint:["lynis"],monitor:["wazuh"]}},
+  remote:{n:"أحد يعمل عن بعد",add:{network:["wireguard"],identity:["aegis"]}},
+  sensitive:{n:"أحفظ بيانات حساسة (عملاء، مرضى، مالية)",add:{crypto:["veracrypt","age"],backup:["restic"]}},
+  web:{n:"لدي موقع عام",add:{network:["crowdsec"],monitor:["zap","uptimekuma"]}}
+};
+const ORDER = ["identity","backup","crypto","network","endpoint","monitor","comms"];
+const PLAN = {
+  identity:{do:"أنشئ قائمة بكل الحسابات المهمة (بريد، استضافة، بنك، مستودع الكود). فعّل التحقق بخطوتين عليها، وانقل كلمات المرور إلى مدير واحد بكلمة مرور رئيسية طويلة.",chk:["كل حساب في القائمة له كلمة مرور فريدة مخزنة في المدير","حسابات البريد والاستضافة عليها تحقق بخطوتين","رموز الاسترداد محفوظة خارج الجهاز (ورقة أو قرص مفصول)","لا توجد كلمات مرور في ملفات نصية أو رسائل"]},
+  backup:{do:"حدد ما لا يمكن تعويضه (ملفات، قواعد بيانات، إعدادات). انسخه بقاعدة 3-2-1: ثلاث نسخ، على وسيطين مختلفين، واحدة خارج المكان.",chk:["أول نسخة اكتملت دون أخطاء","النسخة الخارجية مشفرة","جربت استعادة ملف واحد فعلاً وفتحته","هناك جدول تلقائي ومن يراجع نتيجته"]},
+  crypto:{do:"شفّر أقراص الأجهزة المحمولة أولاً لأنها الأكثر عرضة للضياع، ثم الأقراص الخارجية والملفات التي ترفع للسحابة. احفظ مفتاح الاسترداد خارج الجهاز.",chk:["أعد تشغيل الجهاز وتأكد أنه يطلب كلمة المرور","مفتاح الاسترداد محفوظ في مكان منفصل","النسخ الاحتياطية الخارجية مشفرة","من يملك الوصول إلى المفاتيح معروف بالاسم"]},
+  network:{do:"ضع جداراً ناراً عند مدخل الشبكة بسياسة منع افتراضية للوارد. أغلق أي منفذ لا تحتاجه، وأجعل الوصول عن بعد عبر VPN فقط.",chk:["فحص خارجي يبين فقط المنافذ المقصودة مفتوحة","لوحة إدارة الجهاز غير ظاهرة من الإنترنت","كلمات مرور الراوتر وكلمة الإدارة الافتراضية تغيرت","الوصول عن بعد لا يتم إلا عبر الشبكة الخاصة"]},
+  endpoint:{do:"حدّث نظام التشغيل والمتصفح والبرامج على كل جهاز. ثبت أداة الفحص، وشغل فحصاً كاملاً أولياً، ثم احذف البرامج التي لا يحتاجها أحد.",chk:["كل الأجهزة لها آخر تحديثات أمنية","فحص كامل أول اكتمل وراجعت نتيجته","لا يوجد مستخدم يعمل بحساب مدير يومياً","قائمة بالأجهزة والبرامج المثبتة موجودة"]},
+  monitor:{do:"اجمع سجلات الأجهزة والخادم في مكان واحد، وحدد ثلاثة تنبيهات فقط تهمك: دخول فاشل متكرر، حساب مدير جديد، توقف خدمة. ابدأ صغيراً ثم وسّع.",chk:["السجلات تصل فعلاً من كل جهاز في النطاق","تنبيه تجريبي وصل إلى من يستلمه","مدة حفظ السجلات محددة","شخص مسؤول يراجع التنبيهات بانتظام"]},
+  comms:{do:"اتفقوا على قناة واحدة لكل نوع: رسائل حساسة، ملفات مشتركة، اجتماعات. لا ترسل كلمات مرور أو بيانات عملاء عبر القنوات العامة.",chk:["الجميع يعرف أي قناة تُستخدم لماذا","الرسائل الحساسة عبر قناة مشفرة","الملفات المشتركة بصلاحيات محددة لا روابط مفتوحة","أرقام الطوارئ الداخلية موزعة على الفريق"]}
+};
+const BASELINE = {
+  identity:["كلمة مرور رئيسية لا تقل عن 14 حرفاً، عبارة طويلة أفضل من كلمة معقدة قصيرة","كلمة مرور فريدة لكل حساب، تولدها الأداة ولا تكتبها بيدك","تحقق بخطوتين على البريد والاستضافة والمستودعات أولاً","حساب مدير مستقل عن الحساب اليومي، ويستخدم عند الحاجة فقط","عند خروج أي شخص من الفريق، تغيّر كل ما كان يصل إليه في اليوم نفسه","مراجعة قائمة الحسابات والصلاحيات كل ثلاثة أشهر"],
+  crypto:["تشفير كامل للقرص على كل جهاز محمول","مفاتيح الاسترداد خارج الجهاز، ومعروف من يحتفظ بها","تشفير أي نسخة احتياطية تغادر المكان","الملفات الحساسة في السحابة تُشفر قبل الرفع","لا يُرسل ملف حساس بالبريد دون تشفير أو رابط محدود الصلاحية","التخلص من الأقراص القديمة بمسح آمن أو إتلاف"],
+  network:["سياسة منع افتراضية للوارد، وفتح ما يلزم فقط","تغيير كلمات المرور الافتراضية لكل جهاز شبكة","إيقاف الخدمات والمنافذ غير المستخدمة","وصول الإدارة من الشبكة الداخلية أو عبر VPN فقط","شبكة ضيوف منفصلة عن شبكة العمل","تحديث نظام الجدار الناري وراوتر الشبكة بانتظام"],
+  endpoint:["تحديثات أمنية تلقائية للنظام والمتصفح","حساب مستخدم عادي للعمل اليومي، لا حساب مدير","قفل الشاشة تلقائياً بعد دقائق قليلة","تثبيت البرامج من مصادرها الرسمية فقط","فحص دوري مجدول للبرمجيات الخبيثة","إيقاف تشغيل الماكرو والتنفيذ التلقائي للملفات المرفقة"],
+  monitor:["تجميع السجلات من الأجهزة والخادم في نقطة واحدة","ساعة موحدة على كل الأجهزة حتى تتطابق الأوقات","تنبيه عند دخول فاشل متكرر وعند إنشاء حساب مدير","فحص ثغرات دوري للنظام الذي تملكه","مراقبة توفر الخدمات الأساسية","مدة حفظ سجلات محددة ومكتوبة"],
+  backup:["قاعدة 3-2-1: ثلاث نسخ، وسيطان، واحدة خارج المكان","نسخة واحدة على الأقل لا يصل إليها الجهاز المصاب (غير متصلة أو للقراءة فقط)","جدول تلقائي، وتنبيه عند فشل النسخة","اختبار استعادة كل ثلاثة أشهر على الأقل","توثيق خطوات الاستعادة بحيث ينفذها غيرك","تحديد مدة حفظ كل نسخة"],
+  comms:["قناة مشفرة معتمدة للأمور الحساسة","لا كلمات مرور ولا بيانات عملاء في الرسائل العامة","صلاحيات الملفات المشتركة بالاسم لا بالرابط المفتوح","التأكد من الهوية قبل تنفيذ أي طلب مالي أو تغيير بيانات بنكية، بمكالمة منفصلة","قائمة اتصال طوارئ محدثة","تدريب قصير للفريق على رسائل التصيد كل ستة أشهر"]
+};
+const RUNBOOK = [
+  {t:"1. اكتشف وأكد",s:["اكتب الوقت الدقيق والملاحظة الأولى: من لاحظ وماذا رأى","اسأل: هل هو خطأ تقني أم حادث فعلاً؟ قارن بسجلات المراقبة","عيّن شخصاً واحداً مسؤولاً عن الحادث، وباقي الفريق يتبعه","افتح ملف حادث (مستند واحد) وسجل فيه كل خطوة بوقتها"]},
+  {t:"2. احتوِ",s:["افصل الجهاز المصاب عن الشبكة، لا تطفئه إن أمكن لحفظ الذاكرة","غيّر كلمات المرور من جهاز نظيف، ثم ألغِ الجلسات النشطة","عطّل الحساب أو المفتاح المخترق بدل حذفه","أوقف النسخ الاحتياطي المتصل بالجهاز المصاب حتى لا تُكتب فوقه نسخ تالفة"]},
+  {t:"3. احفظ الأدلة",s:["صوّر الشاشة والرسائل قبل أي تغيير","انسخ السجلات ذات الصلة إلى مكان منفصل","لا تحذف ملفات المهاجم قبل توثيقها","سجل أسماء الأجهزة والحسابات والملفات المتأثرة"]},
+  {t:"4. أزل واستعد",s:["أعد بناء الجهاز المصاب من نسخة نظيفة بدل تنظيفه، إذا أمكن","استعد البيانات من آخر نسخة سليمة، وتأكد أنها قبل وقت الحادث","أغلق الثغرة التي دخل منها المهاجم قبل إعادة التشغيل","راقب الجهاز عن قرب 14 يوماً بعد الاستعادة"]},
+  {t:"5. أبلغ",s:["أبلغ الإدارة أولاً، ثم الجهات المتأثرة بالقدر اللازم فقط","راجع مع مستشار قانوني إن كانت البيانات تخص عملاء أو مرضى: من يجب إبلاغه ومتى، حسب القواعد المطبقة عندكم","اكتب رسالة قصيرة صادقة لمن تأثر: ماذا حدث وماذا نفعل وماذا عليهم فعله","اتفقوا على من يتحدث باسم المؤسسة ولا يتحدث غيره"]},
+  {t:"6. تعلّم",s:["بعد أسبوع، اجتمعوا: ما السبب الجذري؟ ما الذي نجح وما الذي تأخر؟","حدّث خط الأساس والخطة بناء على ما تعلمتم","أضف الكشف الذي كان سيلتقط الحادث مبكراً","درّبوا الفريق على السيناريو نفسه بعد شهر"]}
+];
+const CARDS = [
+  {t:"جهاز مسروق أو مفقود",s:["غيّر كلمات المرور وألغِ الجلسات من جهاز آخر فوراً","إن كان القرص مشفراً فالبيانات محمية في الغالب، وسجل ذلك في ملف الحادث","أبلغ من يلزم، واستخدم خاصية المسح عن بعد إن كانت مفعلة"]},
+  {t:"فدية أو ملفات مشفرة",s:["افصل الجهاز عن الشبكة وعن الأقراص الخارجية فوراً","لا تدفع قبل الرجوع للإدارة والجهة القانونية، فالدفع لا يضمن الاستعادة","تحقق من سلامة النسخة الاحتياطية غير المتصلة ثم استعد منها على جهاز نظيف"]},
+  {t:"حساب مخترق",s:["غيّر كلمة المرور من جهاز نظيف وفعل التحقق بخطوتين","راجع قواعد إعادة التوجيه والتطبيقات المرتبطة وأزل ما لا تعرفه","افحص ما فعله الحساب: رسائل أرسلت، ملفات شورِكت، حسابات أخرى تستخدم نفس كلمة المرور"]},
+  {t:"موقع تم اختراقه",s:["ضع الموقع في وضع الصيانة أو أوقفه مؤقتاً","استعد آخر نسخة سليمة وغيّر كل كلمات المرور والمفاتيح المخزنة على الخادم","حدّث الإضافات والنظام وافحص الموقع بأداة فحص قبل إعادته"]},
+  {t:"تسرب بيانات مشتبه به",s:["حدد أي بيانات تأثرت وكم عدد أصحابها","أغلق مسار التسرب أولاً (رابط مفتوح، حساب، قاعدة بيانات)","راجع المستشار القانوني بشأن الإبلاغ"]}
+];
