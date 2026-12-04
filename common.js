@@ -4,10 +4,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function chrome(active){
   const pages=[["index.html","ابنِ حزمتك"],["baseline.html","خط الأساس"],["runbook.html","دليل الحادث"],["benchmark.html","المقارنة"],["system.html","المنظومة"],["assess.html","التقييم"],["countries.html","مقارنة الدول"],["tools.html","مكتبة الأدوات"],["report.html","التقرير"]];
   document.body.insertAdjacentHTML("afterbegin",
-  '<div class="grp"><div class="wrap"><a href="https://qalabi.github.io/">قالبي · مجموعة مواقع</a><a href="https://qalabi.github.io/">كل مواقع المجموعة ←</a></div></div>'+
+  '<div class="grp"><div class="wrap"><a href="https://qalabi.github.io/">مسار · مجموعة مواقع</a><a href="https://qalabi.github.io/">كل مواقع المجموعة ←</a></div></div>'+
   '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'حصن</a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on"':'')+'>'+p[1]+'</a>').join("")+'</nav></div></header>');
   document.body.insertAdjacentHTML("beforeend",
-  '<footer><div class="wrap"><div class="sites"><b>مواقع مجموعة قالبي:</b>'+SITES.map(s=>'<a href="'+s[1]+'">'+s[0]+'</a>').join("")+'</div>'+
+  '<footer><div class="wrap"><div class="sites"><b>مواقع مجموعة مسار:</b>'+SITES.map(s=>'<a href="'+s[1]+'">'+s[0]+'</a>').join("")+'</div>'+
   '<div>حصن موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا.</div></div></footer>');
 }
 function parse(){const q=new URLSearchParams(location.search);const p=PROFILES[q.get("p")]?q.get("p"):null;const o=(q.get("o")||"").split(",").filter(x=>OPTIONS[x]);return{p,o}}
