@@ -41,3 +41,6 @@ footer .sites{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
 .hide{display:none}
 @media(max-width:600px){h1{font-size:1.4rem}nav{margin-inline-start:0}}
 @media print{.grp,header.top,.noprint,footer .sites{display:none}body{background:#fff;color:#000}.card{background:#fff;border-color:#999;break-inside:avoid}:root{--ac:#0b6b4d;--bd:#999;--mut:#444}a{color:#000}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols .tool{border-top:1px solid var(--bd)}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}

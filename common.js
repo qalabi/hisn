@@ -2,7 +2,7 @@ const SITES=[["قالبي — قوالب","https://qalabi.github.io/qalabi/"],["
 const LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#0b6b4d"/><path d="m10.5 16 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chrome(active){
-  const pages=[["index.html","ابنِ حزمتك"],["baseline.html","خط الأساس"],["runbook.html","دليل الحادث"],["report.html","التقرير"]];
+  const pages=[["index.html","ابنِ حزمتك"],["baseline.html","خط الأساس"],["runbook.html","دليل الحادث"],["benchmark.html","المقارنة"],["report.html","التقرير"]];
   document.body.insertAdjacentHTML("afterbegin",
   '<div class="grp"><div class="wrap"><a href="https://qalabi.github.io/">قالبي · مجموعة مواقع</a><a href="https://qalabi.github.io/">كل مواقع المجموعة ←</a></div></div>'+
   '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'حصن</a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on"':'')+'>'+p[1]+'</a>').join("")+'</nav></div></header>');
