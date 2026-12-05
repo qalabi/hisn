@@ -136,12 +136,11 @@ const TYPES = {
   remote:{n:"فريق يعمل عن بعد",desc:"أشخاص يعملون من بيوتهم ويصلون إلى ملفات العمل من شبكات غير مؤمّنة.",p:"company",o:["remote"]},
   sensitive:{n:"البيانات الحساسة",desc:"سجلات عملاء أو مرضى أو بيانات مالية على أجهزة صغيرة.",p:"clinic",o:["sensitive"]}
 };
-/* paid وprice لكل درجة: مغلقان الآن (مجاني بلا أسعار). لتفعيل التسعير لاحقاً اجعل paid:true وضع price نصاً مثل "..." دون تغيير الصفحة. لا يوجد دفع في الموقع */
 /* الدرجات: كل درجة تحتوي ما قبلها وتزيد طبقات. الكاملة تضيف الأدوات الاختيارية أيضاً */
 const TIERS = {
-  basic:{n:"أساس",paid:false,price:null,layers:["identity","backup","crypto"],opt:false,desc:"الأساسيات التي تمنع أغلب الخسائر: كلمات المرور، النسخ الاحتياطي، التشفير."},
-  advanced:{n:"متقدمة",paid:false,price:null,layers:["identity","backup","crypto","network","endpoint"],opt:false,desc:"الأساس مع حماية الشبكة والأجهزة من الدخول والبرمجيات الخبيثة."},
-  full:{n:"كاملة",paid:false,price:null,layers:["identity","backup","crypto","network","endpoint","monitor","comms"],opt:true,desc:"كل الطبقات مع المراقبة والاتصال الآمن والأدوات الاختيارية."}
+  basic:{n:"أساس",layers:["identity","backup","crypto"],opt:false,desc:"الأساسيات التي تمنع أغلب الخسائر: كلمات المرور، النسخ الاحتياطي، التشفير."},
+  advanced:{n:"متقدمة",layers:["identity","backup","crypto","network","endpoint"],opt:false,desc:"الأساس مع حماية الشبكة والأجهزة من الدخول والبرمجيات الخبيثة."},
+  full:{n:"كاملة",layers:["identity","backup","crypto","network","endpoint","monitor","comms"],opt:true,desc:"كل الطبقات مع المراقبة والاتصال الآمن والأدوات الاختيارية."}
 };
 /* حقول يملؤها صاحب الموقع فقط عند وجودها فعلاً. إن بقيت فارغة لا يظهر شيء في الصفحة */
 const SOOR = {
@@ -149,3 +148,10 @@ const SOOR = {
   stats:[],              /* أرقام تشغيل حقيقية: {label:"",value:""} */
   contactNote:""         /* وسيلة طلب المساعدة إن أراد نشرها */
 };
+
+/* الباقة المدفوعة: موجودة ومطفأة. لا تظهر في الصفحة ولا يظهر أي سعر ما لم تتحقق الشروط الثلاثة معاً:
+   1) enabled:true  2) price نص السعر  3) SOOR.buyUrl رابط صفحة المنتج على منصة البيع.
+   لا يوجد دفع داخل الموقع، الزر يفتح رابط المنصة فقط. محتوى الباقة (desc وitems) يكتبه صاحب الموقع حين يقرر ما يبيعه فعلاً. */
+const PAID_TIER = {enabled:false, n:"", price:"", desc:"", items:[]};
+SOOR.buyUrl = "";   /* الصق هنا رابط صفحة المنتج (مكان واحد فقط) */
+function shopOn(){return !!(PAID_TIER.enabled&&PAID_TIER.price&&PAID_TIER.n&&SOOR.buyUrl)}
