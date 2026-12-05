@@ -1,14 +1,14 @@
-const SITES=[["قالبي — قوالب","https://qalabi.github.io/qalabi/"],["مدقّق","https://qalabi.github.io/invoice-check/"],["الوظائف","https://qalabi.github.io/jobs-site/"],["الترددات","https://qalabi.github.io/channel-frequencies/"],["منتدى الكتب","https://qalabi.github.io/books-forum/"],["دليل العيادات","https://qalabi.github.io/clinic-directory-world/"],["سكينة","https://qalabi.github.io/sakina/"],["حصن","https://qalabi.github.io/hisn/"]];
-const LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#0b6b4d"/><path d="m10.5 16 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SITES=[["قالبي — قوالب","https://qalabi.github.io/qalabi/"],["مدقّق","https://qalabi.github.io/invoice-check/"],["الوظائف","https://qalabi.github.io/jobs-site/"],["الترددات","https://qalabi.github.io/channel-frequencies/"],["منتدى الكتب","https://qalabi.github.io/books-forum/"],["دليل العيادات","https://qalabi.github.io/clinic-directory-world/"],["سكينة","https://qalabi.github.io/sakina/"],["سُور","https://qalabi.github.io/hisn/"]];
+const LOGO='<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M3 6H9V11H13V6H19V11H23V6H29V26A2 2 0 0 1 27 28H5A2 2 0 0 1 3 26ZM13 28V21A3 3 0 0 1 19 21V28Z"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chrome(active){
   const pages=[["index.html","ابنِ حزمتك"],["baseline.html","خط الأساس"],["runbook.html","دليل الحادث"],["benchmark.html","المقارنة"],["system.html","المنظومة"],["assess.html","التقييم"],["countries.html","مقارنة الدول"],["tools.html","مكتبة الأدوات"],["report.html","التقرير"]];
   document.body.insertAdjacentHTML("afterbegin",
   '<div class="grp"><div class="wrap"><a href="https://qalabi.github.io/">مسار · مجموعة مواقع</a><a href="https://qalabi.github.io/">كل مواقع المجموعة ←</a></div></div>'+
-  '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'حصن</a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on"':'')+'>'+p[1]+'</a>').join("")+'</nav></div></header>');
+  '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'سُور</a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on"':'')+'>'+p[1]+'</a>').join("")+'</nav></div></header>');
   document.body.insertAdjacentHTML("beforeend",
   '<footer><div class="wrap"><div class="sites"><b>مواقع مجموعة مسار:</b>'+SITES.map(s=>'<a href="'+s[1]+'">'+s[0]+'</a>').join("")+'</div>'+
-  '<div>حصن موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا.</div></div></footer>');
+  '<div>سُور موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا.</div></div></footer>');
 }
 function parse(){const q=new URLSearchParams(location.search);const p=PROFILES[q.get("p")]?q.get("p"):null;const o=(q.get("o")||"").split(",").filter(x=>OPTIONS[x]);return{p,o}}
 function build(p,o){
