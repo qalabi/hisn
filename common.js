@@ -8,7 +8,7 @@ function chrome(active){
   '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'سُور</a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on"':'')+'>'+p[1]+'</a>').join("")+'</nav></div></header>');
   document.body.insertAdjacentHTML("beforeend",
   '<footer><div class="wrap"><div class="sites"><b>مواقع مجموعة مسار:</b>'+SITES.map(s=>'<a href="'+s[1]+'">'+s[0]+'</a>').join("")+'</div>'+
-  '<div>سُور موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا.</div></div></footer>');
+  '<div>'+(shopOn()?'سُور موقع معلومات. الباقات الثلاث مجانية. الباقة المدفوعة تُشترى من صفحة المنتج على منصة بيع خارجية، ولا يتم أي دفع داخل هذا الموقع. ':'سُور موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. ')+'تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا.</div></div></footer>');
 }
 function parse(){const q=new URLSearchParams(location.search);const p=PROFILES[q.get("p")]?q.get("p"):null;const o=(q.get("o")||"").split(",").filter(x=>OPTIONS[x]);const k=TYPES[q.get("k")]?q.get("k"):null;const t=TIERS[q.get("t")]?q.get("t"):null;return{p,o,k,t}}
 function build(p,o,t){
