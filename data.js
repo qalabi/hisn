@@ -1,12 +1,12 @@
 /* بيانات سُور: كل أداة بترخيصها ورابطها الرسمي كما ظهرا في مصدرها يوم 2026-12-04 */
 const LAYERS = [
-  {id:"identity", n:"الهوية وكلمات المرور", short:"هوية"},
-  {id:"crypto", n:"تشفير الأقراص والبيانات", short:"تشفير"},
-  {id:"network", n:"الشبكة والجدار الناري", short:"شبكة"},
-  {id:"endpoint", n:"الأجهزة والبرمجيات الخبيثة", short:"أجهزة"},
-  {id:"monitor", n:"المراقبة والكشف", short:"مراقبة"},
-  {id:"backup", n:"النسخ الاحتياطي والاستعادة", short:"نسخ"},
-  {id:"comms", n:"الاتصال الآمن", short:"اتصال"}
+  {id:"identity", n:"الهوية وكلمات المرور", short:"هوية", en:"Identity and passwords"},
+  {id:"crypto", n:"تشفير الأقراص والبيانات", short:"تشفير", en:"Disk and data encryption"},
+  {id:"network", n:"الشبكة والجدار الناري", short:"شبكة", en:"Network and firewall"},
+  {id:"endpoint", n:"الأجهزة والبرمجيات الخبيثة", short:"أجهزة", en:"Devices and malware"},
+  {id:"monitor", n:"المراقبة والكشف", short:"مراقبة", en:"Monitoring and detection"},
+  {id:"backup", n:"النسخ الاحتياطي والاستعادة", short:"نسخ", en:"Backup and restore"},
+  {id:"comms", n:"الاتصال الآمن", short:"اتصال", en:"Secure communication"}
 ];
 const TOOLS = {
   keepassxc:{n:"KeePassXC",l:"identity",lic:"GPL-3.0",url:"https://keepassxc.org/",src:"https://github.com/keepassxreboot/keepassxc",d:"مدير كلمات مرور يحفظ القاعدة في ملف مشفّر على جهازك، بلا سحابة وبلا إعلانات حسب موقعه."},
@@ -130,17 +130,17 @@ const CARDS = [
 
 /* أنظمة الحماية حسب النوع: كل نوع يستند إلى ملف وخيارات موجودة أعلاه */
 const TYPES = {
-  individual:{n:"الأفراد والأجهزة الشخصية",desc:"حاسوب أو هاتف لشخص واحد: حساباته وملفاته وصوره.",p:"personal",o:[]},
-  business:{n:"الشركات الصغيرة والمكاتب",desc:"فريق من 3 إلى 50 شخصاً بأجهزة وشبكة مكتبية.",p:"company",o:[]},
-  hosting:{n:"المواقع والخوادم",desc:"خادم أو أكثر وموقع عام بلوحة إدارة وقاعدة بيانات.",p:"server",o:["web"]},
-  remote:{n:"فريق يعمل عن بعد",desc:"أشخاص يعملون من بيوتهم ويصلون إلى ملفات العمل من شبكات غير مؤمّنة.",p:"company",o:["remote"]},
-  sensitive:{n:"البيانات الحساسة",desc:"سجلات عملاء أو مرضى أو بيانات مالية على أجهزة صغيرة.",p:"clinic",o:["sensitive"]}
+  individual:{n:"الأفراد والأجهزة الشخصية",desc:"حاسوب أو هاتف لشخص واحد: حساباته وملفاته وصوره.",en:{n:"Individuals and personal devices",desc:"One person's computer or phone: accounts, files and photos."},p:"personal",o:[]},
+  business:{n:"الشركات الصغيرة والمكاتب",desc:"فريق من 3 إلى 50 شخصاً بأجهزة وشبكة مكتبية.",en:{n:"Small companies and offices",desc:"A team of 3 to 50 people with devices and an office network."},p:"company",o:[]},
+  hosting:{n:"المواقع والخوادم",desc:"خادم أو أكثر وموقع عام بلوحة إدارة وقاعدة بيانات.",en:{n:"Websites and servers",desc:"One or more servers, a public site with an admin panel and a database."},p:"server",o:["web"]},
+  remote:{n:"فريق يعمل عن بعد",desc:"أشخاص يعملون من بيوتهم ويصلون إلى ملفات العمل من شبكات غير مؤمّنة.",en:{n:"A team working remotely",desc:"People working from home who reach work files over untrusted networks."},p:"company",o:["remote"]},
+  sensitive:{n:"البيانات الحساسة",desc:"سجلات عملاء أو مرضى أو بيانات مالية على أجهزة صغيرة.",en:{n:"Sensitive data",desc:"Customer, patient or financial records on small devices."},p:"clinic",o:["sensitive"]}
 };
 /* الدرجات: كل درجة تحتوي ما قبلها وتزيد طبقات. الكاملة تضيف الأدوات الاختيارية أيضاً */
 const TIERS = {
-  basic:{n:"أساس",layers:["identity","backup","crypto"],opt:false,desc:"الأساسيات التي تمنع أغلب الخسائر: كلمات المرور، النسخ الاحتياطي، التشفير."},
-  advanced:{n:"متقدمة",layers:["identity","backup","crypto","network","endpoint"],opt:false,desc:"الأساس مع حماية الشبكة والأجهزة من الدخول والبرمجيات الخبيثة."},
-  full:{n:"كاملة",layers:["identity","backup","crypto","network","endpoint","monitor","comms"],opt:true,desc:"كل الطبقات مع المراقبة والاتصال الآمن والأدوات الاختيارية."}
+  basic:{n:"أساس",layers:["identity","backup","crypto"],opt:false,desc:"الأساسيات التي تمنع أغلب الخسائر: كلمات المرور، النسخ الاحتياطي، التشفير.",en:{n:"Basic",desc:"The essentials that prevent most losses: passwords, backup, encryption."}},
+  advanced:{n:"متقدمة",layers:["identity","backup","crypto","network","endpoint"],opt:false,desc:"الأساس مع حماية الشبكة والأجهزة من الدخول والبرمجيات الخبيثة.",en:{n:"Advanced",desc:"The basics plus network and device protection against intrusion and malware."}},
+  full:{n:"كاملة",layers:["identity","backup","crypto","network","endpoint","monitor","comms"],opt:true,desc:"كل الطبقات مع المراقبة والاتصال الآمن والأدوات الاختيارية.",en:{n:"Full",desc:"Every layer, with monitoring, secure communication and the optional tools."}}
 };
 /* حقول يملؤها صاحب الموقع فقط عند وجودها فعلاً. إن بقيت فارغة لا يظهر شيء في الصفحة */
 const SOOR = {
