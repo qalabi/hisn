@@ -1,59 +1,128 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d">
+<!doctype html>
+<html lang="ar" dir="rtl" data-bi="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d">
 <meta property="og:type" content="website"><meta property="og:site_name" content="سُور"><meta property="og:title" content="أنظمة حماية حسب نوعك، وباقة تختارها بنفسك | سُور · مجموعة مسار"><meta property="og:description" content="اختر نوع ما تحميه ثم باقة من ثلاث درجات. أدوات حرة مفتوحة المصدر بترخيصها ورابطها الرسمي، مع خطة نشر وتقرير قابل للطباعة.">
-<meta property="og:url" content="https://qalabi.github.io/hisn/"><title>أنظمة حماية حسب نوعك، وباقة تختارها بنفسك | سُور · مجموعة مسار</title><meta name="description" content="اختر نوع ما تحميه ثم باقة من ثلاث درجات. أدوات حرة مفتوحة المصدر بترخيصها ورابطها الرسمي، مع خطة نشر وتقرير قابل للطباعة."><link rel="stylesheet" href="style.css"><link rel="canonical" href="https://qalabi.github.io/hisn/"><meta property="og:locale" content="ar_AR"></head>
+<meta property="og:url" content="https://qalabi.github.io/hisn/"><title>أنظمة حماية حسب نوعك، وباقة تختارها بنفسك | سُور · مجموعة مسار</title><meta name="description" content="اختر نوع ما تحميه ثم باقة من ثلاث درجات. أدوات حرة مفتوحة المصدر بترخيصها ورابطها الرسمي، مع خطة نشر وتقرير قابل للطباعة.">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
 <body><main class="wrap">
-<section class="hero"><h1>أنظمة حماية حسب نوعك. تختار الباقة بنفسك.</h1>
-<p class="lead">اختر ما الذي تحميه، ثم درجة الحماية التي تناسبك. كل باقة مبنية من أدوات حرة مفتوحة المصدر، بترخيصها ورابطها الرسمي، ومعها خطة نشر مرتبة وخط أساس ودليل حادث وتقرير قابل للطباعة.</p></section>
 
-<h2>1. اختر نوع الحماية</h2>
+<section class="hero">
+<div class="hero-in">
+<p class="kicker" data-t="hero.kicker">سُور · مجموعة مسار</p>
+<h1 data-t="hero.h1">أنظمة حماية حسب نوعك، وتختار الباقة بنفسك.</h1>
+<p class="lead" data-t="hero.lead">اختر ما الذي تحميه، ثم درجة الحماية التي تناسبك. كل باقة مبنية من أدوات حرة مفتوحة المصدر، بترخيصها ورابطها الرسمي، ومعها خطة نشر مرتبة وخط أساس ودليل حادث وتقرير قابل للطباعة.</p>
+<div class="hero-cta"><a class="btn" href="#tiers" data-t="hero.cta1">اختر باقتك</a><a class="btn alt" href="assess.html" data-t="hero.cta2">ابدأ التقييم الذاتي</a></div>
+</div>
+<div class="hero-facts" id="heroFacts"></div>
+</section>
+
+<section class="sec">
+<div class="sec-head"><h2><span class="step-n" aria-hidden="true">1</span><span data-t="sec1.title">اختر نوع الحماية</span></h2>
+<p class="note" data-t="sec1.note">لكل نوع أدواته. اختر الأقرب إليك.</p></div>
 <div class="grid" id="types" role="radiogroup" aria-label="نوع الحماية"></div>
+</section>
 
-<h2>2. اختر الباقة</h2>
-<p class="note" id="tnote"></p>
-<div class="tiers" id="tiers"></div>
+<section class="sec" id="tiers">
+<div class="sec-head"><h2><span class="step-n" aria-hidden="true">2</span><span data-t="sec2.title">اختر الباقة</span></h2>
+<p class="note" id="tnote"></p></div>
+<div class="tiers" id="tiersBox"></div>
+</section>
 
-<h2>مقارنة بين الدرجات الثلاث</h2>
-<div class="card tbl" id="cmp"></div>
+<section class="sec">
+<div class="sec-head"><h2 data-t="sec3.title">مقارنة بين الدرجات الثلاث</h2>
+<p class="note" data-t="sec3.note">الرقم هو عدد الأدوات في الطبقة داخل هذه الدرجة. والشرطة تعني أن الطبقة غير مشمولة.</p></div>
+<div class="cmp" id="cmp"></div>
+</section>
 
-<h2>لا تعرف أي باقة تناسبك؟</h2>
-<div class="card"><p>أجب عن أسئلة التقييم الذاتي، وسنقترح عليك ما ينقصك، ثم تحصل على تقرير تطبعه أو تعطيه لمن يساعدك.</p><p><a class="btn" href="assess.html">ابدأ التقييم</a></p></div>
+<section class="sec">
+<div class="card cta-card">
+<h2 data-t="sec4.title">لا تعرف أي باقة تناسبك؟</h2>
+<p data-t="sec4.body">أجب عن أسئلة التقييم الذاتي، وسنقترح عليك ما ينقصك، ثم تحصل على تقرير تطبعه أو تعطيه لمن يساعدك.</p>
+<p><a class="btn" href="assess.html" data-t="sec4.cta">ابدأ التقييم</a></p>
+</div>
+</section>
 
-<h2>كيف تعمل الباقة</h2>
-<div class="steps4"><div class="card"><h3>1. نوعك</h3><p class="note">تحدد ما الذي تحميه.</p></div><div class="card"><h3>2. باقتك</h3><p class="note">تختار أساس أو متقدمة أو كاملة.</p></div><div class="card"><h3>3. خطتك</h3><p class="note">تفتح الخطة مرتبة خطوة بخطوة.</p></div><div class="card"><h3>4. تقريرك</h3><p class="note">تطبع التقرير أو تحفظه PDF.</p></div></div>
+<section class="sec">
+<div class="sec-head"><h2 data-t="sec5.title">كيف تعمل الباقة</h2></div>
+<div class="steps4">
+<div class="card"><h3><span class="sn" aria-hidden="true">1</span><span data-t="step1.t">نوعك</span></h3><p class="note" data-t="step1.d">تحدد ما الذي تحميه.</p></div>
+<div class="card"><h3><span class="sn" aria-hidden="true">2</span><span data-t="step2.t">باقتك</span></h3><p class="note" data-t="step2.d">تختار أساس أو متقدمة أو كاملة.</p></div>
+<div class="card"><h3><span class="sn" aria-hidden="true">3</span><span data-t="step3.t">خطتك</span></h3><p class="note" data-t="step3.d">تفتح الخطة مرتبة خطوة بخطوة.</p></div>
+<div class="card"><h3><span class="sn" aria-hidden="true">4</span><span data-t="step4.t">تقريرك</span></h3><p class="note" data-t="step4.d">تطبع التقرير أو تحفظه PDF.</p></div>
+</div>
+</section>
 
 <div id="proof"></div>
 
-<h2>ما لا نقدمه</h2>
-<div class="card no"><ul>
-<li>لا خدمة مُدارة: نحن لا ننصّب الأدوات ولا نشغّلها عنك.</li>
-<li>لا مراقبة على مدار الساعة، ولا فريق استجابة للحوادث.</li>
-<li>لا اختبار اختراق ولا تدقيق امتثال.</li>
-<li>لا ضمان حماية ولا أي التزام بزمن استجابة.</li>
-<li>لم نختبر الأدوات بأنفسنا، والتراخيص كما ظهرت في مصادرها الرسمية، فراجعها قبل الاعتماد.</li>
-</ul><p class="note">سُور دليل مجاني يجمع أدوات حرة ويرتّبها لك. القرار والتنفيذ لك أو لمن تستعين به.</p></div>
+<section class="sec">
+<div class="no">
+<h2 data-t="sec6.title">ما لا نقدمه</h2>
+<ul>
+<li data-t="sec6.i1">لا خدمة مُدارة: نحن لا ننصّب الأدوات ولا نشغّلها عنك.</li>
+<li data-t="sec6.i2">لا مراقبة على مدار الساعة، ولا فريق استجابة للحوادث.</li>
+<li data-t="sec6.i3">لا اختبار اختراق ولا تدقيق امتثال.</li>
+<li data-t="sec6.i4">لا ضمان حماية ولا أي التزام بزمن استجابة.</li>
+<li data-t="sec6.i5">لم نختبر الأدوات بأنفسنا، والتراخيص كما ظهرت في مصادرها الرسمية، فراجعها قبل الاعتماد.</li>
+</ul>
+<p class="note" data-t="sec6.note">سُور دليل مجاني يجمع أدوات حرة ويرتّبها لك. القرار والتنفيذ لك أو لمن تستعين به.</p>
+</div>
+</section>
+
 </main>
-<script src="data.js"></script><script src="common.js"></script>
-<script>chrome("index.html");
-const T=document.getElementById("types"),TI=document.getElementById("tiers"),CM=document.getElementById("cmp");
-let cur=new URLSearchParams(location.search).get("k");if(!TYPES[cur])cur="business";
-T.innerHTML=Object.keys(TYPES).map(k=>'<label class="card opt"><input type="radio" name="k" value="'+k+'"><b>'+esc(TYPES[k].n)+'</b><div class="note">'+esc(TYPES[k].desc)+'</div></label>').join("");
-function link(k,t){const y=TYPES[k];return "report.html?p="+y.p+(y.o.length?"&o="+y.o.join(","):"")+"&k="+k+"&t="+t}
+<script src="i18n.js"></script><script src="data.js"></script><script src="common.js"></script>
+<script>
+chrome("index.html");
+var LANG=window.SOOR_LANG, t=LANG.t, fill=LANG.fill, nTools=LANG.nTools, lang=LANG.lang;
+var TYPES_EL=document.getElementById("types"),TIERS_EL=document.getElementById("tiersBox"),CMP=document.getElementById("cmp");
+var TNOTE=document.getElementById("tnote"),FACTS=document.getElementById("heroFacts"),PROOF=document.getElementById("proof");
+var cur=new URLSearchParams(location.search).get("k");if(!TYPES[cur])cur="business";
+function typeName(k){var y=TYPES[k];return lang()==="en"&&y.en?y.en.n:y.n}
+function typeDesc(k){var y=TYPES[k];return lang()==="en"&&y.en?y.en.desc:y.desc}
+function tierName(k){var y=TIERS[k];return lang()==="en"&&y.en?y.en.n:y.n}
+function tierDesc(k){var y=TIERS[k];return lang()==="en"&&y.en?y.en.desc:y.desc}
+function layerName(L){return lang()==="en"&&L.en?L.en:L.n}
+function link(k,t0){const y=TYPES[k];return "report.html?p="+y.p+(y.o.length?"&o="+y.o.join(","):"")+"&k="+k+"&t="+t0}
+
+TYPES_EL.innerHTML=Object.keys(TYPES).map(k=>'<label class="opt"><input type="radio" name="k" value="'+k+'"><span class="dot" aria-hidden="true"></span><span class="opt-body"><b>'+esc(typeName(k))+'</b><span class="note">'+esc(typeDesc(k))+'</span></span></label>').join("");
+
 function show(){
-  const y=TYPES[cur];
-  T.querySelectorAll("input").forEach(i=>{i.checked=i.value==cur;i.parentNode.classList.toggle("sel",i.checked)});
-  document.getElementById("tnote").textContent="باقات: "+y.n+". كل درجة تحتوي ما قبلها.";
-  const keys=Object.keys(TIERS),res={};keys.forEach(t=>res[t]=build(y.p,y.o,t));
-  TI.innerHTML=keys.map(t=>{const s=res[t],T0=TIERS[t];
-    const items=LAYERS.filter(L=>s[L.id]).map(L=>{const ids=s[L.id].c.concat(s[L.id].o);
-      return '<li><b>'+esc(L.n)+'</b><br>'+(ids.length?ids.map(i=>'<a href="'+TOOLS[i].url+'" rel="noopener">'+esc(TOOLS[i].n)+'</a>').join("، "):'<span class="note">لا أداة إضافية لهذا النوع</span>')+'</li>'}).join("");
-    return '<div class="card tier'+(t=="advanced"?' rec':'')+'"><h3>باقة '+T0.n+'</h3><p class="note">'+T0.desc+'</p>'+(T0.paid&&T0.price?'<p><b>'+esc(T0.price)+'</b></p>':'')+'<ul>'+items+'</ul><a class="btn'+(t=="advanced"?'':' alt')+'" href="'+link(cur,t)+'">اختر باقة '+T0.n+'</a></div>'}).join("")+(shopOn()?'<div class="card tier"><h3>باقة '+esc(PAID_TIER.n)+'</h3><p class="note">'+esc(PAID_TIER.desc)+'</p><p><b>'+esc(PAID_TIER.price)+'</b></p><ul>'+PAID_TIER.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><a class="btn" rel="noopener" href="'+esc(SOOR.buyUrl)+'">اشترِ الآن</a></div>':'');
-  CM.innerHTML='<table><thead><tr><th>الطبقة</th>'+keys.map(t=>'<th>'+TIERS[t].n+'</th>').join("")+'</tr></thead><tbody>'+
-   LAYERS.map(L=>'<tr><th>'+esc(L.n)+'</th>'+keys.map(t=>{const s=res[t][L.id];if(!s)return '<td>—</td>';const n=s.c.length+s.o.length;return '<td>'+(n?(n==1?'أداة واحدة':n==2?'أداتان':n+' أدوات'):'خط الأساس فقط')+'</td>'}).join("")+'</tr>').join("")+
-   '<tr><th>خطة النشر والتقرير</th>'+keys.map(()=>'<td>✓</td>').join("")+'</tr><tr><th>أدوات اختيارية</th>'+keys.map(t=>'<td>'+(TIERS[t].opt?'✓':'—')+'</td>').join("")+'</tr></tbody></table>';
+  var y=TYPES[cur];
+  TYPES_EL.querySelectorAll("input").forEach(function(i){i.checked=i.value===cur;i.closest(".opt").classList.toggle("sel",i.checked)});
+  TNOTE.textContent=fill(t("sec2.note","ثلاث درجات لنوع «{type}». كل درجة تحتوي ما قبلها."),{type:typeName(cur)});
+  var keys=Object.keys(TIERS),res={};keys.forEach(function(t0){res[t0]=build(y.p,y.o,t0)});
+  TIERS_EL.innerHTML=keys.map(function(t0){
+    var s=res[t0],T0=TIERS[t0],total=0;
+    var rows=T0.layers.map(function(id){var L=LAYERS.find(function(l){return l.id===id}),c=s[id],n=c.c.length+c.o.length;total+=n;
+      return '<li><span>'+esc(layerName(L))+'</span><span class="cnt">'+esc(nTools(n))+'</span></li>'}).join("");
+    var tools=T0.layers.map(function(id){var L=LAYERS.find(function(l){return l.id===id}),c=s[id],ids=c.c.concat(c.o);
+      return '<li><b>'+esc(layerName(L))+'</b>'+(ids.length?ids.map(function(i){return '<a href="'+TOOLS[i].url+'" rel="noopener">'+esc(TOOLS[i].n)+'</a>'}).join("، "):'<span class="note">'+esc(t("tier.noExtra","لا أداة إضافية لهذا النوع"))+'</span>')+'</li>'}).join("");
+    return '<article class="card tier'+(t0==="advanced"?" rec":"")+'">'+
+      '<h3>'+esc(fill(t("tier.label","باقة {tier}"),{tier:tierName(t0)}))+'</h3>'+
+      '<p class="note">'+esc(tierDesc(t0))+'</p>'+
+      (T0.paid&&T0.price?'<p><b>'+esc(T0.price)+'</b></p>':'')+
+      '<ul class="ticks">'+rows+'</ul>'+
+      '<div class="tier-foot"><details><summary>'+esc(fill(t("tier.tools","الأدوات في هذه الباقة ({n})"),{n:total}))+'</summary><ul class="tlist">'+tools+'</ul></details>'+
+      '<a class="btn'+(t0==="advanced"?"":" alt")+'" href="'+link(cur,t0)+'">'+esc(fill(t("tier.choose","اختر باقة {tier}"),{tier:tierName(t0)}))+'</a></div></article>'}).join("")+
+    (shopOn()?'<article class="card tier"><h3>'+esc(PAID_TIER.n)+'</h3><p class="note">'+esc(PAID_TIER.desc)+'</p><p><b>'+esc(PAID_TIER.price)+'</b></p><ul class="tlist">'+PAID_TIER.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><a class="btn" rel="noopener" href="'+esc(SOOR.buyUrl)+'">'+t("tier.buy","اشترِ الآن")+'</a></article>':"");
+  CMP.innerHTML='<table><thead><tr><th>'+esc(t("cmp.layer","الطبقة"))+'</th>'+keys.map(function(t0){return '<th'+(t0==="advanced"?' class="c"':'')+'>'+esc(tierName(t0))+'</th>'}).join("")+'</tr></thead><tbody>'+
+   LAYERS.map(function(L){return '<tr><th>'+esc(layerName(L))+'</th>'+keys.map(function(t0){var s=res[t0][L.id],cl=t0==="advanced"?" c":"";
+     if(!s)return '<td class="dash'+cl+'">—</td>';
+     var n=s.c.length+s.o.length;
+     return '<td class="n'+cl+'">'+(n?'<span>'+n+'</span>':'<span class="dash">0</span>')+'</td>'}).join("")+'</tr>'}).join("")+
+   '<tr><th>'+esc(t("cmp.plan","خطة النشر والتقرير"))+'</th>'+keys.map(function(t0){return '<td class="ok'+(t0==="advanced"?' c':'')+'">✓</td>'}).join("")+'</tr>'+
+   '<tr><th>'+esc(t("cmp.opt","أدوات اختيارية"))+'</th>'+keys.map(function(t0){return '<td class="'+(TIERS[t0].opt?"ok":"dash")+(t0==="advanced"?' c':'')+'">'+(TIERS[t0].opt?"✓":"—")+'</td>'}).join("")+'</tr>'+
+   '</tbody></table>';
+  var nt=Object.keys(TYPES).length,nl=keys.length,nl2=LAYERS.length;
+  FACTS.innerHTML='<div><b>'+nt+'</b><span>'+(lang()==="en"?"protection types":"أنواع حماية")+'</span></div><div><b>'+nl+'</b><span>'+(lang()==="en"?"levels in each type":"درجات في كل نوع")+'</span></div><div><b>'+nl2+'</b><span>'+(lang()==="en"?"protection layers":"طبقات حماية")+'</span></div>';
+  var h="";
+  if(SOOR.certifications.length)h+='<section class="sec"><div class="sec-head"><h2>'+esc(t("proof.certs","الاعتمادات"))+'</h2></div><div class="card"><ul>'+SOOR.certifications.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul></div></section>';
+  if(SOOR.stats.length)h+='<section class="sec"><div class="sec-head"><h2>'+esc(t("proof.stats","أرقام"))+'</h2></div><div class="steps4">'+SOOR.stats.map(function(s){return '<div class="card"><b>'+esc(s.value)+'</b><div class="note">'+esc(s.label)+'</div></div>'}).join("")+'</div></section>';
+  if(SOOR.contactNote)h+='<section class="sec"><div class="card"><p>'+esc(SOOR.contactNote)+'</p></div></section>';
+  PROOF.innerHTML=h;
 }
-T.addEventListener("change",e=>{cur=e.target.value;history.replaceState(null,"","?k="+cur);show()});
+window.soorRerender=show;
+TYPES_EL.addEventListener("change",function(e){cur=e.target.value;history.replaceState(null,"","?k="+cur);show()});
 show();
-(function(){let h="";if(SOOR.certifications.length)h+='<h2>الاعتمادات</h2><div class="card"><ul>'+SOOR.certifications.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul></div>';
-if(SOOR.stats.length)h+='<h2>أرقام</h2><div class="grid">'+SOOR.stats.map(s=>'<div class="card"><b>'+esc(s.value)+'</b><div class="note">'+esc(s.label)+'</div></div>').join("")+'</div>';
-if(SOOR.contactNote)h+='<div class="card">'+esc(SOOR.contactNote)+'</div>';document.getElementById("proof").innerHTML=h})();
+LANG.setLang(LANG.initial);
 </script></body></html>
