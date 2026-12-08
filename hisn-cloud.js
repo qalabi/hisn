@@ -6,6 +6,17 @@
   var LS = 'qalabi-security-assess-v1';
   var AT = 'hisn.cloud.at';
   var s = null, lastErr = '', busy = false, timer = null;
+  var dead = false;
+  /* هل الجلسة المخزّنة لسه شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،
+     فلازم نسأل السيرفر نفسه قبل ما نكتب «متزامن». */
+  function verifySession() {
+    if (!s) { dead = false; return Promise.resolve(); }
+    if (s.exp && s.exp * 1000 < Date.now() + 60000) { dead = true; return Promise.resolve(); }
+    return fetch(SB + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + s.at } })
+      .then(function (r) { dead = (r.status === 401 || r.status === 403 || r.status === 400); })
+      .catch(function () { dead = true; });
+  }
+
 
   try { s = JSON.parse(localStorage.getItem(SS) || 'null'); } catch (e) { s = null; }
 
@@ -65,7 +76,7 @@
   }
 
   function push() {
-    if (!s) return Promise.resolve();
+    if (!s || dead) return Promise.resolve();
     if (busy) return Promise.resolve();
     busy = true;
     paint('sync');
@@ -126,12 +137,12 @@
     var b = document.getElementById('hcloud-btn');
     var l = document.getElementById('hcloud-label');
     if (!b || !l) return;
-    b.setAttribute('data-st', state || (lastErr ? 'err' : 'ok'));
-    l.textContent = state === 'sync' ? 'بيزامن…' : (s ? (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن') : 'المزامنة السحابية');
+    b.setAttribute('data-st', dead ? 'err' : (state || (lastErr ? 'err' : 'ok')));
+    l.textContent = state === 'sync' ? 'بيزامن…' : (!s ? 'المزامنة السحابية' : dead ? 'سجّل دخولك تاني' : (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن'));
   }
 
   function paint(state) {
-    try { document.documentElement.classList.toggle('hisn-cloud-in', !!s); } catch (e) {}
+    try { document.documentElement.classList.toggle('hisn-cloud-in', !!s && !dead); } catch (e) {}
     setBtn(state || (lastErr ? 'err' : 'ok'));
   }
 
@@ -140,7 +151,7 @@
     if (old) old.remove();
     var d = document.createElement('div');
     d.id = 'hcloud';
-    d.innerHTML = s ? signedInHTML() : signInHTML();
+    d.innerHTML = (s && !dead) ? signedInHTML() : signInHTML();
     d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
     document.body.appendChild(d);
     var box = d.querySelector('.box');
@@ -239,13 +250,15 @@
         if (s && t && t.closest && t.closest('#form')) soon();
       }, true);
     });
-    if (s) {
+    if (s) verifySession().then(function () {
+      paint();
+      if (dead) return;
       if (sessionStorage.getItem('hisn.cloud.reload')) sessionStorage.removeItem('hisn.cloud.reload');
       pull().then(function (changed) {
         paint();
         if (changed) { location.reload(); }
       }).catch(function (e) { lastErr = e.message; paint('err'); });
-    }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
