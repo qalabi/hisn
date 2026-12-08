@@ -82,10 +82,17 @@ function tierDesc(k){var y=TIERS[k];return lang()==="en"&&y.en?y.en.desc:y.desc}
 function layerName(L){return lang()==="en"&&L.en?L.en:L.n}
 function link(k,t0){const y=TYPES[k];return "report.html?p="+y.p+(y.o.length?"&o="+y.o.join(","):"")+"&k="+k+"&t="+t0}
 
-TYPES_EL.innerHTML=Object.keys(TYPES).map(k=>'<label class="opt"><input type="radio" name="k" value="'+k+'"><span class="dot" aria-hidden="true"></span><span class="opt-body"><b>'+esc(typeName(k))+'</b><span class="note">'+esc(typeDesc(k))+'</span></span></label>').join("");
 
+function renderTypes(){
+  TYPES_EL.setAttribute("aria-label",lang()==="en"?"Protection type":"نوع الحماية");
+  TYPES_EL.innerHTML=Object.keys(TYPES).map(function(k){
+    var sel=k===cur;
+    return '<label class="opt'+(sel?" sel":"")+'"><input type="radio" name="k" value="'+k+'"'+(sel?" checked":"")+'><span class="dot" aria-hidden="true"></span><span class="opt-body"><b>'+esc(typeName(k))+'</b><span class="note">'+esc(typeDesc(k))+'</span></span></label>';
+  }).join("");
+}
 function show(){
   var y=TYPES[cur];
+  renderTypes();
   TYPES_EL.querySelectorAll("input").forEach(function(i){i.checked=i.value===cur;i.closest(".opt").classList.toggle("sel",i.checked)});
   TNOTE.textContent=fill(t("sec2.note","ثلاث درجات لنوع «{type}». كل درجة تحتوي ما قبلها."),{type:typeName(cur)});
   var keys=Object.keys(TIERS),res={};keys.forEach(function(t0){res[t0]=build(y.p,y.o,t0)});
@@ -120,7 +127,7 @@ function show(){
   PROOF.innerHTML=h;
 }
 window.soorRerender=show;
-TYPES_EL.addEventListener("change",function(e){cur=e.target.value;history.replaceState(null,"","?k="+cur);show()});
+TYPES_EL.addEventListener("change",function(e){cur=e.target.value;var q=new URLSearchParams(location.search);q.set("k",cur);history.replaceState(null,"","?"+q.toString());show()});
 show();
 LANG.setLang(LANG.initial);
 </script></body></html>
