@@ -232,6 +232,13 @@
         return r;
       };
     }
+    /* the page keeps its save() private (window.save is undefined), so also hook the form's own events */
+    ['change', 'input'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        var t = e.target;
+        if (s && t && t.closest && t.closest('#form')) soon();
+      }, true);
+    });
     if (s) {
       if (sessionStorage.getItem('hisn.cloud.reload')) sessionStorage.removeItem('hisn.cloud.reload');
       pull().then(function (changed) {
