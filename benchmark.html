@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d"><meta property="og:type" content="website"><meta property="og:site_name" content="معقل"><meta property="og:title" content="مقارنة بشركات الأمن حول العالم | معقل · مجموعة مسار"><meta property="og:description" content="شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه معقل منها."><meta property="og:url" content="https://qalabi.github.io/hisn/benchmark.html"><title>مقارنة بشركات الأمن حول العالم | معقل · مجموعة مسار</title><meta name="description" content="شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه معقل منها."><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><main class="wrap">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d"><meta property="og:type" content="website"><meta property="og:site_name" content="سور"><meta property="og:title" content="مقارنة بشركات الأمن حول العالم | سور · مجموعة مسار"><meta property="og:description" content="شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه سور منها."><meta property="og:url" content="https://qalabi.github.io/hisn/benchmark.html"><title>مقارنة بشركات الأمن حول العالم | سور · مجموعة مسار</title><meta name="description" content="شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه سور منها."><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><main class="wrap">
 <h1>مقارنة بشركات الأمن حول العالم</h1>
 <p class="lead">شركات أمن معلومات وتشفير من 11 منطقة، لكل نقطة مصدر عام. جمعنا المصادر في <span id="bd"></span>.</p>
 <div class="card"><h3>قاعدة الاختيار والحدود</h3><ul class="chk">
@@ -9,8 +9,8 @@
 <li>بند بلا مصدر لم يدخل. لذلك بعض الشركات لها جانب واحد فقط، ونكتب ذلك صراحة. ما تذكره الشركة عن نفسها يُنبَّه إليه.</li>
 </ul></div>
 <div id="b"></div>
-<h2>ماذا أخذ معقل، وكيف يرد على نقاط الضعف</h2>
-<p class="lead">كل صف يربط ما رأيناه في المقارنة بشيء موجود فعلاً في معقل.</p>
+<h2>ماذا أخذ سور، وكيف يرد على نقاط الضعف</h2>
+<p class="lead">كل صف يربط ما رأيناه في المقارنة بشيء موجود فعلاً في سور.</p>
 <div id="l"></div>
 </main><script src="data.js"></script><script src="bdata.js"></script><script src="common.js"></script><script>
 chrome("benchmark.html");
@@ -19,5 +19,5 @@ const src=(a,u)=>'<div class="meta">المصدر: '+e(a)+' · '+u.map((x,i)=>'<a
 const pts=(arr,none)=>arr.length?arr.map(p=>'<div class="tool"><div>'+e(p.t)+'</div>'+src(p.s,p.u)+'</div>').join(""):'<p class="note">'+none+'</p>';
 document.getElementById("bd").textContent=B_DATE;
 document.getElementById("b").innerHTML=B.map(g=>'<h2>'+g.c+'</h2>'+g.items.map(i=>'<div class="card"><h3>'+e(i.n)+' <span class="tag">'+e(i.f)+'</span></h3><div class="cols"><div><b>مزايا موثقة</b>'+pts(i.pros,"لم نجد مصدراً عاماً يستوفي القاعدة.")+'</div><div><b>عيوب أو مخاطر موثقة</b>'+pts(i.cons,"لم نجد مصدراً عاماً يستوفي القاعدة.")+'</div></div></div>').join("")+(g.note?'<p class="note">'+g.note+'</p>':"")).join("");
-document.getElementById("l").innerHTML=B_LESSONS.map(x=>'<div class="card"><p class="note">من المقارنة: '+e(x.from)+'</p><p><b>ما أخذه معقل:</b> '+e(x.took)+'</p><p><b>الرد على نقطة الضعف:</b> '+e(x.ans)+'</p><a href="'+x.link+'">افتح في معقل</a></div>').join("");
+document.getElementById("l").innerHTML=B_LESSONS.map(x=>'<div class="card"><p class="note">من المقارنة: '+e(x.from)+'</p><p><b>ما أخذه سور:</b> '+e(x.took)+'</p><p><b>الرد على نقطة الضعف:</b> '+e(x.ans)+'</p><a href="'+x.link+'">افتح في سور</a></div>').join("");
 </script></body></html>
