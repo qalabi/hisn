@@ -46,7 +46,7 @@
     "src.i3": "The decision and the execution are your responsibility, or the responsibility of whoever you bring in.",
 
     "sample.title": "A sample of the report",
-    "sample.note": "Real excerpts from the report generated for the Advanced package: the first step of the deployment plan, and the first baseline items. The rest appears in full in the printable report.",
+    "sample.note": "Real excerpts from the report generated for the Advanced package: the first step of the deployment plan, and the first baseline items. The report body itself is in Arabic. The rest appears in full in the printable report.",
     "sample.rep": "Protection package report: {type} · {tier} package",
     "sample.date": "Date · package · deployment plan · baseline · incident guide",
     "sample.plan": "2. Deployment plan",
