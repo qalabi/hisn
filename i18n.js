@@ -40,6 +40,11 @@
     "step3.d": "The plan opens in order, step by step.",
     "step4.t": "Your report",
     "step4.d": "Print the report or save it as PDF.",
+    "src.title": "The source, and who is responsible",
+    "src.i1": "Every tool on this page has its official link and its licence, and what is written here is what stood in the official source on 4 December 2026. Licences change, so check the official link before relying on it.",
+    "src.i2": "We do not test the tools, do not install them and do not run them for you. There is no guarantee of protection and no commitment to a response time.",
+    "src.i3": "The decision and the execution are your responsibility, or the responsibility of whoever you bring in.",
+
     "sec6.title": "What we do not offer",
     "sec6.i1": "No managed service: we do not install the tools or run them for you.",
     "sec6.i2": "No round-the-clock monitoring, and no incident response team.",
