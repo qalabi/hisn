@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d"><meta property="og:type" content="website"><meta property="og:site_name" content="سور"><meta property="og:title" content="تقرير الحزمة | سور · مجموعة مسار"><meta property="og:description" content="تقرير قابل للطباعة للحزمة المختارة."><meta property="og:url" content="https://qalabi.github.io/hisn/report.html"><title>تقرير الحزمة | سور · مجموعة مسار</title><meta name="description" content="تقرير قابل للطباعة للحزمة المختارة."><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body><main class="wrap">
 <div id="rp"></div>
-</main><script src="data.js"></script><script src="common.js"></script><script>chrome("report.html");
+</main><script src="data.js"></script><script src="common.js?v=2"></script><script>soorChrome("report.html");
 const s=parse();const el=document.getElementById("rp");
 if(!s.p){el.innerHTML="<h1>تقرير الحزمة</h1><p class=lead>لم تختر حزمة بعد.</p><a class=btn href=index.html>ابنِ حزمتك</a>"}else{const st=build(s.p,s.o,s.t);const ttl=(s.k?TYPES[s.k].n:PROFILES[s.p].n)+(s.t?" · باقة "+TIERS[s.t].n:"");
 const d=new Date().toLocaleDateString("ar-EG-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});

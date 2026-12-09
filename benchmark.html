@@ -12,8 +12,8 @@
 <h2>ماذا أخذ سور، وكيف يرد على نقاط الضعف</h2>
 <p class="lead">كل صف يربط ما رأيناه في المقارنة بشيء موجود فعلاً في سور.</p>
 <div id="l"></div>
-</main><script src="data.js"></script><script src="bdata.js"></script><script src="common.js"></script><script>
-chrome("benchmark.html");
+</main><script src="data.js"></script><script src="bdata.js"></script><script src="common.js?v=2"></script><script>
+soorChrome("benchmark.html");
 const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const src=(a,u)=>'<div class="meta">المصدر: '+e(a)+' · '+u.map((x,i)=>'<a href="'+x+'" rel="noopener">رابط '+(u.length>1?(i+1):'')+'</a>').join(" ")+'</div>';
 const pts=(arr,none)=>arr.length?arr.map(p=>'<div class="tool"><div>'+e(p.t)+'</div>'+src(p.s,p.u)+'</div>').join(""):'<p class="note">'+none+'</p>';

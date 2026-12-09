@@ -3,7 +3,7 @@ const LOGO='<img class="brand-mark" src="brand/mark-96.png" alt="" width="29" he
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* دالة ترجمة آمنة: تعمل عربية إن لم تُحمّل i18n.js */
 function t(k,ar){return (window.SOOR_LANG&&SOOR_LANG.lang()==="en"&&SOOR_LANG.EN[k])||ar}
-function chrome(active){
+function soorChrome(active){
   window.__soorActive=active;
   const bi=document.documentElement.getAttribute("data-bi")==="1";
   const cur=(window.SOOR_LANG&&SOOR_LANG.lang())||"ar";
@@ -21,7 +21,7 @@ function chrome(active){
     const v=b.getAttribute("data-lang");
     if(!window.SOOR_LANG||v===SOOR_LANG.lang())return;
     SOOR_LANG.setLang(v);
-    chrome(window.__soorActive);
+    soorChrome(window.__soorActive);
   }));
 }
 function parse(){const q=new URLSearchParams(location.search);const p=PROFILES[q.get("p")]?q.get("p"):null;const o=(q.get("o")||"").split(",").filter(x=>OPTIONS[x]);const k=TYPES[q.get("k")]?q.get("k"):null;const t=TIERS[q.get("t")]?q.get("t"):null;return{p,o,k,t}}
