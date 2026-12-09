@@ -34,7 +34,7 @@
 </section>
 
 <section class="sec" id="tiers">
-<div class="sec-head"><h2><span class="step-n" aria-hidden="true">2</span><span data-t="sec2.title">اختر الباقة</span></h2>
+<div class="sec-head"><h2><span class="step-n" aria-hidden="true">2</span><span data-t="sec2.title">اختر الباقة</span><span class="tag c" data-t="sec2.free">مجاني</span></h2>
 <p class="note" id="tnote"></p></div>
 <div class="tiers" id="tiersBox"></div>
 </section>
@@ -121,6 +121,7 @@ function show(){
       return '<li><b>'+esc(layerName(L))+'</b>'+(ids.length?ids.map(function(i){return '<a href="'+TOOLS[i].url+'" rel="noopener">'+esc(TOOLS[i].n)+'</a>'}).join("، "):'<span class="note">'+esc(t("tier.noExtra","لا أداة إضافية لهذا النوع"))+'</span>')+'</li>'}).join("");
     return '<article class="card tier'+(t0==="advanced"?" rec":"")+'">'+
       '<h3>'+esc(fill(t("tier.label","باقة {tier}"),{tier:tierName(t0)}))+'</h3>'+
+      '<p><span class="tag c">'+esc(t("tier.free","مجاني"))+'</span></p>'+
       '<p class="note">'+esc(tierDesc(t0))+'</p>'+
       (T0.paid&&T0.price?'<p><b>'+esc(T0.price)+'</b></p>':'')+
       '<ul class="ticks">'+rows+'</ul>'+

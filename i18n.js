@@ -26,6 +26,8 @@
     "sec1.note": "Each type has its own tools. Pick the closest one.",
     "sec2.title": "Choose the package",
     "sec2.note": "Three levels for {type}. Each level includes the one before it.",
+    "sec2.free": "Free",
+    "tier.free": "Free",
     "sec3.title": "Compare the three levels",
     "sec3.note": "The number is how many tools the layer gets in that level. A dash means the layer is not included.",
     "sec4.title": "Not sure which package fits?",
