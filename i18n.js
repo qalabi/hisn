@@ -45,6 +45,16 @@
     "src.i2": "We do not test the tools, do not install them and do not run them for you. There is no guarantee of protection and no commitment to a response time.",
     "src.i3": "The decision and the execution are your responsibility, or the responsibility of whoever you bring in.",
 
+    "sample.title": "A sample of the report",
+    "sample.note": "Real excerpts from the report generated for the Advanced package: the first step of the deployment plan, and the first baseline items. The rest appears in full in the printable report.",
+    "sample.rep": "Protection package report: {type} · {tier} package",
+    "sample.date": "Date · package · deployment plan · baseline · incident guide",
+    "sample.plan": "2. Deployment plan",
+    "sample.start": "Start with:",
+    "sample.base": "3. Baseline",
+    "sample.rest": "The rest, the deployment plan and baseline for every layer plus the incident guide, appears in full in the printable report.",
+    "sample.open": "Open the full report",
+
     "sec6.title": "What we do not offer",
     "sec6.i1": "No managed service: we do not install the tools or run them for you.",
     "sec6.i2": "No round-the-clock monitoring, and no incident response team.",

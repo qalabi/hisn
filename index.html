@@ -45,6 +45,11 @@
 <div class="cmp" id="cmp"></div>
 </section>
 
+<section class="sec" id="sample">
+<div class="sec-head"><h2 data-t="sample.title">نموذج من التقرير</h2><p class="note" data-t="sample.note">مقتطفات حقيقية من التقرير اللي بيتولّد لباقة «متقدمة»: أول بند في خطة النشر، وأول بنود خط الأساس. الباقي بيظهر كامل في التقرير المطبوع.</p></div>
+<div class="card" id="sampleBox"></div>
+</section>
+
 <section class="sec">
 <div class="card cta-card">
 <h2 data-t="sec4.title">لا تعرف أي باقة تناسبك؟</h2>
@@ -137,6 +142,22 @@ function show(){
   if(SOOR.stats.length)h+='<section class="sec"><div class="sec-head"><h2>'+esc(t("proof.stats","أرقام"))+'</h2></div><div class="steps4">'+SOOR.stats.map(function(s){return '<div class="card"><b>'+esc(s.value)+'</b><div class="note">'+esc(s.label)+'</div></div>'}).join("")+'</div></section>';
   if(SOOR.contactNote)h+='<section class="sec"><div class="card"><p>'+esc(SOOR.contactNote)+'</p></div></section>';
   PROOF.innerHTML=h;
+  renderSample();
+}
+function renderSample(){
+  var BOX=document.getElementById("sampleBox");if(!BOX)return;
+  var t0="advanced",first=TIERS[t0].layers[0];
+  var L=LAYERS.find(function(l){return l.id===first});
+  var P=PLAN[first]||{do:"",chk:[]},B=(typeof BASELINE!=="undefined"&&BASELINE[first])||[];
+  BOX.innerHTML='<h3>'+esc(fill(t("sample.rep","تقرير حزمة الحماية: {type} · باقة {tier}"),{type:typeName(cur),tier:tierName(t0)}))+'</h3>'+
+   '<p class="note">'+esc(t("sample.date","التاريخ · الحزمة · خطة النشر · خط الأساس · دليل الحادث"))+'</p>'+
+   '<p><b>'+esc(t("sample.plan","2. خطة النشر"))+'</b> — '+esc(layerName(L))+'</p>'+
+   (P.do?'<p><b>'+esc(t("sample.start","ابدأ بـ:"))+'</b> '+esc(P.do)+'</p>':'')+
+   (P.chk&&P.chk.length?'<ul class="chk">'+P.chk.slice(0,2).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+
+   '<p><b>'+esc(t("sample.base","3. خط الأساس"))+'</b> — '+esc(layerName(L))+'</p>'+
+   (B.length?'<ul class="chk">'+B.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+
+   '<p class="note">'+esc(t("sample.rest","الباقي — خطة النشر وخط الأساس لكل طبقة، ودليل الحادث — بيظهر كامل في التقرير المطبوع."))+'</p>'+
+   '<p><a class="btn alt" href="'+link(cur,t0)+'">'+esc(t("sample.open","افتح التقرير كامل"))+'</a></p>';
 }
 window.soorRerender=show;
 TYPES_EL.addEventListener("change",function(e){cur=e.target.value;var q=new URLSearchParams(location.search);q.set("k",cur);history.replaceState(null,"","?"+q.toString());show()});
