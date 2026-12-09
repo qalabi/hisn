@@ -16,7 +16,7 @@
     "nav.tools": "Tools library",
     "nav.report": "Report",
 
-    "hero.kicker": "Soor · Masar group",
+    "hero.kicker": "Soor",
     "hero.h1": "Protection systems built around what you protect, and you choose the package yourself.",
     "hero.lead": "Choose what you protect, then the level of protection that fits. Every package is built from free open-source tools, with their licence and official link, and comes with a deployment plan in order, a baseline, an incident guide, and a printable report.",
     "hero.cta1": "Choose your package",

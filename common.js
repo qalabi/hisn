@@ -10,12 +10,11 @@ function soorChrome(active){
   document.querySelectorAll(".grp,header.top,footer").forEach(n=>n.remove());
   const pages=[["index.html",t("nav.packages","الباقات")],["baseline.html",t("nav.baseline","خط الأساس")],["runbook.html",t("nav.runbook","دليل الحادث")],["benchmark.html",t("nav.benchmark","المقارنة")],["system.html",t("nav.system","المنظومة")],["assess.html",t("nav.assess","التقييم")],["tools.html",t("nav.tools","مكتبة الأدوات")],["report.html",t("nav.report","التقرير")]];
   document.body.insertAdjacentHTML("afterbegin",
-  '<div class="grp"><div class="wrap"><a href="https://qalabi.github.io/">'+t("grp.group","مسار · مجموعة مواقع")+'</a><a href="https://qalabi.github.io/">'+t("grp.all","كل مواقع المجموعة ←")+'</a></div></div>'+
   '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'<span>سور</span></a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on" aria-current="page"':'')+'>'+esc(p[1])+'</a>').join("")+'</nav>'+
   (bi?'<div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="'+(cur==="ar")+'">عربي</button><button type="button" data-lang="en" aria-pressed="'+(cur==="en")+'">EN</button></div>':'')+
   '</div></header>');
   document.body.insertAdjacentHTML("beforeend",
-  '<footer><div class="wrap"><div class="sites"><b>'+t("foot.label","مواقع مجموعة مسار:")+'</b>'+SITES.map(s=>'<a href="'+s[1]+'">'+s[0]+'</a>').join("")+'</div>'+
+  '<footer><div class="wrap">'+
   '<div class="fine">'+(shopOn()?t("foot.shop","سور موقع معلومات. الباقات الثلاث مجانية. الباقة المدفوعة تُشترى من صفحة المنتج على منصة بيع خارجية، ولا يتم أي دفع داخل هذا الموقع. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا."):t("foot.free","سور موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا."))+'</div></div></footer>');
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",function(){
     const v=b.getAttribute("data-lang");
