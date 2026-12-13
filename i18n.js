@@ -2,7 +2,7 @@
    لا يضيف أي وعد جديد: كل نص هنا ترجمة أمينة لما في النسخة العربية. */
 (function () {
   var EN = {
-    "doc.title": "Protection systems by type, and a package you choose yourself | Soor · Masar group",
+    "doc.title": "Protection systems by type, and a package you choose yourself | Soor",
     "doc.desc": "Pick what you protect, then one of three levels. Free open-source tools with their licence and official link, plus a deployment plan and a printable report.",
 
     "grp.group": "Masar · group of sites",
