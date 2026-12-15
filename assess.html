@@ -11,6 +11,8 @@
 [data-cloud-show]{display:none}
 html.hisn-cloud-in [data-cloud-show]{display:inline}
 </style>
+<style id="hisn-print">@media print{body > *:not(#report), #report .noprint, nav, footer, .noprint{display:none !important}#report{display:block !important;margin:0 !important;padding:0 !important}#report .rep{box-shadow:none !important;border:0 !important}}</style>
+<style id="hisn-savedbar">#savedbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f2f7f4;border:1px solid #d7e6dd;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:13.5px}#savedbar[hidden]{display:none}#savedbar span{flex:1 1 220px}</style>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -44,6 +46,7 @@ html.hisn-cloud-in [data-cloud-show]{display:inline}
     </div>
     <p id="msg" class="count" role="status" aria-live="polite"></p>
   </form>
+  <div id="savedbar" class="noprint" hidden></div>
   <section id="report" hidden aria-label="التقرير"></section>
   <p id="err" class="empty" hidden>تعذر تحميل البيانات. افتح الصفحة من خادم ويب.</p>
 </main>

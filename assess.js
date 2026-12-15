@@ -47,6 +47,31 @@ function gaps(){
 function stageOf(id){return sys.stages.filter(function(s){return s.id===id})[0]}
 function table(heads,rows){var w=el('div','tblwrap'),t=el('table','tbl'),th=el('thead'),tr=el('tr');heads.forEach(function(h){var c=el('th',null,h);c.scope='col';tr.appendChild(c)});th.appendChild(tr);t.appendChild(th);
   var tb=el('tbody');rows.forEach(function(r){var tr=el('tr');r.forEach(function(c,j){var td=el('td',null,c);td.setAttribute('data-label',heads[j]);tr.appendChild(td)});tb.appendChild(tr)});t.appendChild(tb);w.appendChild(t);return w}
+
+/* نتيجة محفوظة على جهاز الزائر: تفضل بعد ما يقفل الصفحة، وليها زرار مسح. */
+function saveResult(){
+  try{ var sc=score(); localStorage.setItem('hisn_result', JSON.stringify({at:new Date().toISOString(), pct:sc.pct, answered:Object.keys(ans).length})); }catch(e){}
+  renderSavedBar();
+}
+function clearResult(){
+  try{ localStorage.removeItem('hisn_result'); }catch(e){}
+  renderSavedBar();
+}
+function renderSavedBar(){
+  var bar=$('savedbar'); if(!bar) return;
+  var r=null; try{ r=JSON.parse(localStorage.getItem('hisn_result')||'null'); }catch(e){}
+  bar.textContent='';
+  if(!r){ bar.hidden=true; return; }
+  bar.hidden=false;
+  var d=(r.at||'').slice(0,10);
+  bar.appendChild(el('span',null,'عندك تقييم محفوظ على الجهاز ده'+(r.pct!=null?' — الدرجة '+r.pct+'%':'')+(d?' — بتاريخ '+d:'')+'.'));
+  var open=el('button','btn','افتح التقرير');open.type='button';
+  open.addEventListener('click',function(){ report(); });
+  var clr=el('button','btn ghost','امسح المحفوظ');clr.type='button';
+  clr.addEventListener('click',function(){ clearResult(); $('report').hidden=true; });
+  bar.appendChild(open);bar.appendChild(clr);
+}
+
 function report(){
   collectMeta();
   var R=$('report');R.textContent='';R.hidden=false;
@@ -54,7 +79,7 @@ function report(){
   var rep=el('div','rep');
   rep.appendChild(el('h2',null,'تقرير التقييم الذاتي لأمن المعلومات'));
   var kv=el('div','kv');
-  [['المؤسسة',meta.org||'غير مذكورة'],['المُقيِّم',meta.assessor||'غير مذكور'],['التاريخ',meta.date||'غير مذكور'],['النطاق',meta.scope||'غير مذكور'],['الأسئلة المجاب عنها',answered+' من '+sys.questions.length]].forEach(function(p){var d=el('div');d.appendChild(el('span',null,p[0]+': '));d.appendChild(el('b',null,p[1]));kv.appendChild(d)});
+  [['المؤسسة',meta.org||'غير مذكورة'],['المُقيِّم',meta.assessor||'غير مذكور'],['التاريخ',meta.date||new Date().toISOString().slice(0,10)],['النطاق',meta.scope||'غير مذكور'],['الأسئلة المجاب عنها',answered+' من '+sys.questions.length]].forEach(function(p){var d=el('div');d.appendChild(el('span',null,p[0]+': '));d.appendChild(el('b',null,p[1]));kv.appendChild(d)});
   rep.appendChild(kv);
   rep.appendChild(el('h3',null,'الخلاصة'));
   var sd=el('div','score');sd.appendChild(el('span','big',sc.pct==null?'-':sc.pct+'%'));sd.appendChild(bar(sc.pct));sd.appendChild(el('span',null,lvl(sc.pct)[0]));rep.appendChild(sd);
@@ -78,13 +103,14 @@ function report(){
   if(okn.length){rep.appendChild(el('h3',null,'ملاحظات على ضوابط مطبقة'));var u=el('ul');okn.forEach(function(q){u.appendChild(el('li',null,q.q+' : '+notes[q.id]))});rep.appendChild(u)}
   rep.appendChild(el('h3',null,'حدود هذا التقرير'));
   rep.appendChild(el('p',null,'هذا تقييم ذاتي يعتمد على إجابات المُقيِّم ولم يُتحقق منها فنياً. وهو ليس تدقيقاً مستقلاً ولا اختبار اختراق ولا شهادة امتثال لأي معيار. الدرجة تقدير لترتيب الأولويات فقط. الأدوات المقترحة مجانية أو مفتوحة المصدر وتحتاج إلى إعداد صحيح، وأي فحص يجب أن يكون على أنظمة تملكها أو بإذن مكتوب.'));
-  var pr=el('p','noprint');var b=el('button','btn','طباعة أو حفظ PDF');b.type='button';b.addEventListener('click',function(){window.print()});pr.appendChild(b);rep.appendChild(pr);
+  var pr=el('p','noprint');var b=el('button','btn','تصدير التقرير PDF');b.type='button';b.addEventListener('click',function(){window.print()});pr.appendChild(b);rep.appendChild(pr);
   R.appendChild(rep);R.scrollIntoView();
   $('msg').textContent='تم إنشاء التقرير أسفل الصفحة';
+  saveResult();
 }
 function collectMeta(){['org','assessor','date','scope'].forEach(function(k){meta[k]=$(k).value.trim()});save()}
 function init(r){
-  sys=r[0];r[1].forEach(function(t){tools[t.id]=t});load();applyMeta();build();
+  sys=r[0];r[1].forEach(function(t){tools[t.id]=t});load();applyMeta();build();renderSavedBar();
   ['org','assessor','date','scope'].forEach(function(k){$(k).addEventListener('input',collectMeta)});
   $('make').addEventListener('click',report);
   $('export').addEventListener('click',function(){collectMeta();var b=new Blob([JSON.stringify({meta:meta,ans:ans,notes:notes},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='security-assessment.json';document.body.appendChild(a);a.click();a.remove()});
