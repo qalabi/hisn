@@ -7,6 +7,7 @@
 
     "grp.group": "Masar · group of sites",
     "grp.all": "All group sites →",
+    "grp.account": "your account across all sites",
     "nav.packages": "Packages",
     "nav.baseline": "Baseline",
     "nav.runbook": "Incident guide",
