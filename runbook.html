@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
+<!doctype html><html lang="ar" dir="rtl" data-bi="1"><head>
 <meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d"><meta property="og:type" content="website"><meta property="og:site_name" content="سور"><meta property="og:title" content="دليل التعامل مع الحوادث | سور"><meta property="og:description" content="دليل حادث من ست مراحل وبطاقات لسيناريوهات شائعة."><meta property="og:url" content="https://qalabi.github.io/hisn/runbook.html"><title>دليل التعامل مع الحوادث | سور</title><meta name="description" content="دليل حادث من ست مراحل وبطاقات لسيناريوهات شائعة."><link rel="stylesheet" href="fonts.css?v=20"><link rel="stylesheet" href="style.css?v=20"><style id="typeScale">/* مقياس تايبوغرافي واحد: ٦ أحجام عناوين + ٣ للنص */
 html{font-size:16px}
 body{font-size:15px;line-height:1.7}
@@ -16,5 +16,23 @@ small,.note,.muted{font-size:13px}
 <link rel="manifest" href="manifest.webmanifest">
 </head><body><main class="wrap">
 <h1>دليل التعامل مع الحوادث</h1><p class="lead">اقرأه قبل أن تحتاجه. اطبعه واتركه في مكان لا يعتمد على الأجهزة المتأثرة. اكتب أسماء المسؤولين وأرقامهم داخلياً، لا هنا.</p><div id="r"></div><h2>بطاقات سريعة</h2><div id="c"></div><p class="noprint"><button onclick="print()">طباعة الدليل</button></p>
-</main><script src="data.js?v=3"></script><script src="common.js?v=4"></script><script>soorChrome("runbook.html");document.getElementById("r").innerHTML=RUNBOOK.map(x=>"<div class=card><h3>"+x.t+"</h3><ul class=chk>"+x.s.map(y=>"<li>"+y+"</li>").join("")+"</ul></div>").join("");document.getElementById("c").innerHTML=CARDS.map(x=>"<div class=card><h3>"+x.t+"</h3><ul class=chk>"+x.s.map(y=>"<li>"+y+"</li>").join("")+"</ul></div>").join("")</script><div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
+</main><script>
+function rbEN(){return !!(window.SOOR_LANG&&SOOR_LANG.lang&&SOOR_LANG.lang()==="en")}
+function rbHTML(){var en=rbEN();return RUNBOOK.map(function(x){var t=en&&x.tEn?x.tEn:x.t,s=en&&x.sEn?x.sEn:x.s;return "<div class=card><h3>"+t+"</h3><ul class=chk>"+s.map(function(y){return "<li>"+y+"</li>"}).join("")+"</ul></div>"}).join("")}
+function cardsHTML(){var en=rbEN();return CARDS.map(function(x){var t=en&&x.tEn?x.tEn:x.t,s=en&&x.sEn?x.sEn:x.s;return "<div class=card><h3>"+t+"</h3><ul class=chk>"+s.map(function(y){return "<li>"+y+"</li>"}).join("")+"</ul></div>"}).join("")}
+function renderRunbook(){
+  var en=rbEN();
+  document.title = en ? "Incident guide | Soor" : "دليل التعامل مع الحوادث | سور";
+  var h1=document.querySelector("h1"); if(h1) h1.textContent = en ? "Incident guide" : "دليل التعامل مع الحوادث";
+  var lead=document.querySelector("p.lead");
+  if(lead) lead.textContent = en
+    ? "Read it before you need it. Print it and leave it somewhere that does not depend on the affected devices. Write the names and numbers of the responsible people internally, not here."
+    : "اقرأه قبل أن تحتاجه. اطبعه واتركه في مكان لا يعتمد على الأجهزة المتأثرة. اكتب أسماء المسؤولين وأرقامهم داخلياً، لا هنا.";
+  var h2=document.querySelector("h2"); if(h2) h2.textContent = en ? "Quick cards" : "بطاقات سريعة";
+  var btn=document.querySelector(".noprint button"); if(btn) btn.textContent = en ? "Print the guide" : "طباعة الدليل";
+  document.getElementById("r").innerHTML = rbHTML();
+  document.getElementById("c").innerHTML = cardsHTML();
+}
+window.soorRerender = function(){ soorChrome("runbook.html"); renderRunbook(); };
+</script><script src="i18n.js?v=4"></script><script src="data.js?v=3"></script><script src="common.js?v=4"></script><script>soorChrome("runbook.html");renderRunbook()</script><div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
 </body></html>
