@@ -52,5 +52,5 @@ function init(d){
   render();
   var m=/^#tool-(.+)$/.exec(location.hash);if(m){var e=document.getElementById('tool-'+m[1]);if(e){e.classList.add('hl');e.scrollIntoView();}}
 }
-fetch('data/tools.json?v=2').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(function(){$('err').hidden=false;$('count').textContent='';});
+fetch('data/tools.json?v=3').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(function(){$('err').hidden=false;$('count').textContent='';});
 })();
