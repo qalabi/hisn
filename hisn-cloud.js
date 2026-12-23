@@ -1,4 +1,5 @@
 (function () {
+function L(ar,en){return document.documentElement.getAttribute('lang')==='en'?en:ar}
   'use strict';
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
@@ -127,7 +128,7 @@
     if (!document.getElementById('hcloud-btn')) {
       var b = document.createElement('button');
       b.id = 'hcloud-btn'; b.type = 'button';
-      b.innerHTML = '<i></i><span id="hcloud-label">المزامنة السحابية</span>';
+      b.innerHTML = '<i></i><span id="hcloud-label">'+L('المزامنة السحابية','Cloud sync')+'</span>';
       b.addEventListener('click', openPanel);
       document.body.appendChild(b);
     }
@@ -138,7 +139,7 @@
     var l = document.getElementById('hcloud-label');
     if (!b || !l) return;
     b.setAttribute('data-st', dead ? 'err' : (state || (lastErr ? 'err' : 'ok')));
-    l.textContent = state === 'sync' ? 'بيزامن…' : (!s ? 'المزامنة السحابية' : dead ? 'سجّل دخولك تاني' : (lastErr ? 'المزامنة فيها مشكلة' : 'متزامن'));
+    l.textContent = state === 'sync' ? L('بيزامن…','Syncing…') : (!s ? L('المزامنة السحابية','Cloud sync') : dead ? L('سجّل دخولك تاني','Sign in again') : (lastErr ? L('المزامنة فيها مشكلة','Sync has a problem') : L('متزامن','Synced')));
   }
 
   function paint(state) {
