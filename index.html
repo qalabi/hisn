@@ -100,7 +100,7 @@ small,.note,.muted{font-size:13px}
 </section>
 
 </main>
-<script src="i18n.js?v=4"></script><script src="data.js?v=2"></script><script src="common.js?v=4"></script>
+<script src="i18n.js?v=4"></script><script src="data.js?v=3"></script><script src="common.js?v=4"></script>
 <script>
 soorChrome("index.html");
 var LANG=window.SOOR_LANG, t=LANG.t, fill=LANG.fill, nTools=LANG.nTools, lang=LANG.lang;
@@ -167,7 +167,8 @@ function renderSample(){
   var isEn=(window.SOOR_LANG&&SOOR_LANG.lang&&SOOR_LANG.lang()==="en");
   var P0=PLAN[first]||{do:"",chk:[]};
   var P={do:(isEn&&P0.doEn)?P0.doEn:P0.do, chk:(isEn&&P0.chkEn)?P0.chkEn:P0.chk};
-  var B=(typeof BASELINE!=="undefined"&&BASELINE[first])||[];
+  var BS=(isEn&&typeof BASELINE_EN!=="undefined"&&BASELINE_EN[first])?BASELINE_EN[first]:((typeof BASELINE!=="undefined"&&BASELINE[first])||[]);
+  var B=BS;
   BOX.innerHTML='<h3>'+esc(fill(t("sample.rep","تقرير حزمة الحماية: {type} · باقة {tier}"),{type:typeName(cur),tier:tierName(t0)}))+'</h3>'+
    '<p class="note">'+esc(t("sample.date","التاريخ · الحزمة · خطة النشر · خط الأساس · دليل الحادث"))+'</p>'+
    '<p><b>'+esc(t("sample.plan","2. خطة النشر"))+'</b> — '+esc(layerName(L))+'</p>'+
