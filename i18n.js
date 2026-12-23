@@ -5,6 +5,12 @@
     "doc.title": "Protection systems by type, and a package you choose yourself | Soor",
     "doc.desc": "Pick what you protect, then one of three levels. Free open-source tools with their licence and official link, plus a deployment plan and a printable report.",
 
+
+    "brand.name": "Soor",
+    "plan.start": "Start with:",
+    "plan.tools": "Core tools:",
+    "plan.chk": "Check when done:",
+    "foot.legal": "© 2026 Soor · Hisn — All rights reserved. Copying this site, its design or its data, or republishing it without written permission, is not allowed.",
     "grp.group": "Masar · group of sites",
     "grp.all": "All group sites →",
     "grp.account": "your account across all sites",
@@ -117,6 +123,23 @@
     });
     if (typeof window.soorRerender === "function") window.soorRerender();
   }
+
+
+  /* كنس أي عنصر [data-t] اتزرع بعد تبديل اللغة (هيدر/فوتر بيتحقنوا متأخر) */
+  function sweep() {
+    var en = lang() === "en";
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      if (!el.hasAttribute("data-ar")) el.setAttribute("data-ar", el.innerHTML);
+      var k = el.getAttribute("data-t");
+      el.innerHTML = en && EN[k] ? EN[k] : el.getAttribute("data-ar");
+    });
+  }
+  window.SOOR_SWEEP = sweep;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(sweep, 0) });
+  else setTimeout(sweep, 0);
+  try {
+    new MutationObserver(function(){ sweep() }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
 
   function initialLang() {
     var q = new URLSearchParams(location.search).get("lang");

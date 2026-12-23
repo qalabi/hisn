@@ -10,7 +10,7 @@ function soorChrome(active){
   document.querySelectorAll(".grp,header.top,footer").forEach(n=>n.remove());
   const pages=[["index.html",t("nav.packages","الباقات")],["baseline.html",t("nav.baseline","خط الأساس")],["runbook.html",t("nav.runbook","دليل الحادث")],["benchmark.html",t("nav.benchmark","المقارنة")],["system.html",t("nav.system","المنظومة")],["assess.html",t("nav.assess","التقييم")],["tools.html",t("nav.tools","مكتبة الأدوات")],["report.html",t("nav.report","التقرير")]];
   document.body.insertAdjacentHTML("afterbegin",
-  '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'<span>سور</span></a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on" aria-current="page"':'')+'>'+esc(p[1])+'</a>').join("")+'</nav>'+
+  '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'<span>'+esc(t("brand.name","سور"))+'</span></a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on" aria-current="page"':'')+'>'+esc(p[1])+'</a>').join("")+'</nav>'+
   (bi?'<div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="'+(cur==="ar")+'">عربي</button><button type="button" data-lang="en" aria-pressed="'+(cur==="en")+'">EN</button></div>':'')+
   '</div></header>');
   document.body.insertAdjacentHTML("beforeend",
@@ -35,4 +35,17 @@ function build(p,o,t){
 }
 function toolHTML(id,core){const t=TOOLS[id];return '<div class="tool"><div><b>'+esc(t.n)+'</b> <span class="tag'+(core?' c':'')+'">'+(core?'أساسي':'اختياري')+'</span> <span class="tag">'+esc(t.lic)+'</span></div><div>'+esc(t.d)+'</div><div class="meta"><a href="'+t.url+'" rel="noopener">الموقع الرسمي</a> · <a href="'+t.src+'" rel="noopener">المصدر</a></div></div>'}
 function stackHTML(st){return LAYERS.filter(L=>st[L.id]).map(L=>{const s=st[L.id];const inner=s.c.map(i=>toolHTML(i,1)).join("")+s.o.map(i=>toolHTML(i,0)).join("");return '<div class="card"><h3>'+esc(L.n)+'</h3>'+(inner||'<p class="note">لا أداة ضرورية لهذا النوع في حالتك. اقرأ خط الأساس واكتفِ به.</p>')+'</div>'}).join("")}
-function planHTML(st){let n=0;return '<div class="plan">'+ORDER.filter(id=>st[id]).map(id=>{const L=LAYERS.find(l=>l.id==id),s=st[id];n++;const names=s.c.map(i=>TOOLS[i].n).join("، ");return '<div class="card step"><h3>'+esc(L.n)+'</h3><p><b>ابدأ بـ:</b> '+esc(PLAN[id].do)+'</p>'+(names?'<p class="note">الأدوات الأساسية: '+esc(names)+'</p>':'')+'<b>تحقق بعد الانتهاء:</b><ul class="chk">'+PLAN[id].chk.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>'}).join("")+'</div>'}
+function planHTML(st){
+  const isEn=(window.SOOR_LANG&&SOOR_LANG.lang&&SOOR_LANG.lang()==="en");
+  const sep=isEn?", ":"، ";
+  let n=0;
+  return '<div class="plan">'+ORDER.filter(id=>st[id]).map(id=>{
+    const L=LAYERS.find(l=>l.id==id),s=st[id];n++;
+    const names=s.c.map(i=>isEn&&TOOLS[i].en?TOOLS[i].en:TOOLS[i].n).join(sep);
+    const P=PLAN[id]||{do:"",chk:[]};
+    const doTxt=isEn&&P.doEn?P.doEn:P.do;
+    const chk=isEn&&P.chkEn?P.chkEn:P.chk;
+    const startLbl=t("plan.start","ابدأ بـ:");
+    const toolsLbl=t("plan.tools","الأدوات الأساسية:");
+    const chkLbl=t("plan.chk","تحقق بعد الانتهاء:");
+    return '<div class="card step"><h3>'+esc(L.n)+'</h3><p><b>'+esc(startLbl)+'</b> '+esc(doTxt)+'</p>'+(names?'<p class="note">'+esc(toolsLbl)+' '+esc(names)+'</p>':'')+'<b>'+esc(chkLbl)+'</b><ul class="chk">'+chk.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>'}).join("")+'</div>'}
