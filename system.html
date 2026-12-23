@@ -44,7 +44,7 @@ small,.note,.muted{font-size:13px}
 <footer class="foot"><div class="wrap">الدليل مرجعي. تحقق من ترخيص كل أداة وشروطها قبل الاعتماد عليها.</div></footer>
 <script src="i18n.js?v=4"></script>
 <script src="system.js?v=2"></script>
-<div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
+<div class="legal-notice" data-t="foot.legal" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
 <script>
 function renderSystemChrome(){
   var en=!!(window.SOOR_LANG&&SOOR_LANG.lang&&SOOR_LANG.lang()==="en");
@@ -65,6 +65,15 @@ function renderSystemChrome(){
     : "تسع مراحل ترتّب بها حماية مؤسستك، مأخوذة من الطريقة التي يعمل بها قطاع الأمن السيبراني: حوكمة، جرد، هوية، حماية، بيانات، ثغرات، مراقبة، استجابة، وعي. لكل مرحلة ضوابطها وأدواتها المجانية الحقيقية.";
   var cta=document.querySelectorAll(".cta a");
   if(cta.length>=2){ cta[0].textContent = en?"Start the assessment and get a report":"ابدأ التقييم واحصل على تقرير"; cta[1].textContent = en?"Tools library":"مكتبة الأدوات"; }
+  var notesSec=document.querySelector('.notes'); if(notesSec) notesSec.setAttribute('aria-label', en?"Important notices":"تنبيهات مهمة");
+  var how=document.getElementById('how'); if(how) how.textContent = en?"How to use it":"كيف تستخدمها";
+  var steps=document.querySelector('.steps');
+  if(steps) steps.innerHTML = en
+    ? "<li><strong>Assess.</strong> Answer 27 questions with yes, partly or no.</li><li><strong>Prioritise.</strong> You get a report with a score per stage and a 30, 60 and 90 day plan.</li><li><strong>Act.</strong> Pick a suitable free tool from the library for each gap, or hand the report to an adviser to continue from.</li>"
+    : "<li><strong>قيّم.</strong> أجب عن 27 سؤالاً بنعم أو جزئياً أو لا.</li><li><strong>رتّب.</strong> يخرج لك تقرير بالدرجة لكل مرحلة وخطة 30 و60 و90 يوماً.</li><li><strong>نفّذ.</strong> اختر من المكتبة أداة مجانية مناسبة لكل فجوة، أو سلّم التقرير لمستشار ليكمل منه.</li>";
+  var st=document.getElementById('st'); if(st) st.textContent = en?"The nine stages":"المراحل التسع";
+  var err=document.getElementById('err'); if(err) err.textContent = en?"Could not load the data. Open the page from a web server.":"تعذر تحميل البيانات. افتح الصفحة من خادم ويب.";
+  var foot=document.querySelector('footer.foot .wrap'); if(foot) foot.textContent = en?"A reference guide. Check each tool's licence and terms before relying on it.":"الدليل مرجعي. تحقق من ترخيص كل أداة وشروطها قبل الاعتماد عليها.";
   var notes=document.querySelectorAll(".notes .note");
   if(notes[0]) notes[0].innerHTML = en
     ? "<strong>This is a guidance framework, not a security service.</strong> Free tools and a self-assessment are no substitute for a security team or an adviser. The site grants no certificate or accreditation."
