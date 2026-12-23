@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head>
+<!doctype html><html lang="ar" dir="rtl" data-bi="1"><head>
 <meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d"><meta property="og:type" content="website"><meta property="og:site_name" content="سور"><meta property="og:title" content="مقارنة بشركات الأمن حول العالم | سور"><meta property="og:description" content="شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه سور منها."><meta property="og:url" content="https://qalabi.github.io/hisn/benchmark.html"><title>مقارنة بشركات الأمن حول العالم | سور</title><meta name="description" content="شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه سور منها."><link rel="stylesheet" href="fonts.css?v=20"><link rel="stylesheet" href="style.css?v=20"><style id="typeScale">/* مقياس تايبوغرافي واحد: ٦ أحجام عناوين + ٣ للنص */
 html{font-size:16px}
 body{font-size:15px;line-height:1.7}
@@ -28,13 +28,41 @@ small,.note,.muted{font-size:13px}
 <h2>ماذا أخذ سور، وكيف يرد على نقاط الضعف</h2>
 <p class="lead">كل صف يربط ما رأيناه في المقارنة بشيء موجود فعلاً في سور.</p>
 <div id="l"></div>
-</main><script src="data.js?v=4"></script><script src="bdata.js"></script><script src="common.js?v=4"></script><script>
+</main><script src="i18n.js?v=4"></script>
+<script src="data.js?v=4"></script><script src="bdata.js?v=2"></script><script src="common.js?v=4"></script><script>
 soorChrome("benchmark.html");
+var BEN=en=>!!(window.SOOR_LANG&&SOOR_LANG.lang&&SOOR_LANG.lang()==="en");
+function bT(ar,en){return BEN()?en:ar}
 const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const src=(a,u)=>'<div class="meta">المصدر: '+e(a)+' · '+u.map((x,i)=>'<a href="'+x+'" rel="noopener">رابط '+(u.length>1?(i+1):'')+'</a>').join(" ")+'</div>';
-const pts=(arr,none)=>arr.length?arr.map(p=>'<div class="tool"><div>'+e(p.t)+'</div>'+src(p.s,p.u)+'</div>').join(""):'<p class="note">'+none+'</p>';
-document.getElementById("bd").textContent=B_DATE;
-document.getElementById("b").innerHTML=B.map(g=>'<h2>'+g.c+'</h2>'+g.items.map(i=>'<div class="card"><h3>'+e(i.n)+' <span class="tag">'+e(i.f)+'</span></h3><div class="cols"><div><b>مزايا موثقة</b>'+pts(i.pros,"لم نجد مصدراً عاماً يستوفي القاعدة.")+'</div><div><b>عيوب أو مخاطر موثقة</b>'+pts(i.cons,"لم نجد مصدراً عاماً يستوفي القاعدة.")+'</div></div></div>').join("")+(g.note?'<p class="note">'+g.note+'</p>':"")).join("");
-document.getElementById("l").innerHTML=B_LESSONS.map(x=>'<div class="card"><p class="note">من المقارنة: '+e(x.from)+'</p><p><b>ما أخذه سور:</b> '+e(x.took)+'</p><p><b>الرد على نقطة الضعف:</b> '+e(x.ans)+'</p><a href="'+x.link+'">افتح في سور</a></div>').join("");
-</script><div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
+const src=(a,u)=>'<div class="meta">'+bT('المصدر: ','Source: ')+e(a)+' · '+u.map((x,i)=>'<a href="'+x+'" rel="noopener">'+bT('رابط ','link ')+(u.length>1?(i+1):'')+'</a>').join(" ")+'</div>';
+const pts=(arr,none)=>arr.length?arr.map(p=>'<div class="tool"><div>'+e(bT(p.t,p.tEn))+'</div>'+src(bT(p.s,p.sEn),p.u)+'</div>').join(""):'<p class="note">'+none+'</p>';
+function renderBench(){
+  document.getElementById("bd").textContent=bT(B_DATE,B_DATE_EN);
+  document.getElementById("b").innerHTML=B.map(g=>'<h2>'+e(bT(g.c,g.cEn))+'</h2>'+g.items.map(i=>'<div class="card"><h3>'+e(i.n)+' <span class="tag">'+e(bT(i.f,i.fEn))+'</span></h3><div class="cols"><div><b>'+bT('مزايا موثقة','Documented advantages')+'</b>'+pts(i.pros,bT('لم نجد مصدراً عاماً يستوفي القاعدة.','We found no public source that meets the rule.'))+'</div><div><b>'+bT('عيوب أو مخاطر موثقة','Documented weaknesses or risks')+'</b>'+pts(i.cons,bT('لم نجد مصدراً عاماً يستوفي القاعدة.','We found no public source that meets the rule.'))+'</div></div></div>').join("")+(g.note?'<p class="note">'+e(bT(g.note,g.noteEn))+'</p>':"")).join("");
+  document.getElementById("l").innerHTML=B_LESSONS.map(x=>'<div class="card"><p class="note">'+bT('من المقارنة: ','From the comparison: ')+e(bT(x.from,x.fromEn))+'</p><p><b>'+bT('ما أخذه سور: ','What Soor took: ')+'</b> '+e(bT(x.took,x.tookEn))+'</p><p><b>'+bT('الرد على نقطة الضعف: ','Answer to the weakness: ')+'</b> '+e(bT(x.ans,x.ansEn))+'</p><a href="'+x.link+'">'+bT('افتح في سور','Open in Soor')+'</a></div>').join("");
+}
+renderBench();
+function renderBenchChrome(){
+  var en=BEN();
+  document.title = en ? "Comparing security companies around the world | Soor" : "مقارنة بشركات الأمن حول العالم | سور";
+  var md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content", en
+    ? "Information security and encryption companies from several countries, with documented advantages and weaknesses backed by public sources, and what Soor took from them."
+    : "شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه سور منها.");
+  var h1=document.querySelector("main > h1"); if(h1) h1.textContent = en?"Comparing security companies around the world":"مقارنة بشركات الأمن حول العالم";
+  var leads=document.querySelectorAll("main > p.lead");
+  if(leads[0]) leads[0].innerHTML = en
+    ? 'Information security and encryption companies from 11 regions, with a public source for every point. We collected the sources on <span id="bd"></span>.'
+    : 'شركات أمن معلومات وتشفير من 11 منطقة، لكل نقطة مصدر عام. جمعنا المصادر في <span id="bd"></span>.';
+  var h3=document.querySelector("main > .card h3"); if(h3) h3.textContent = en?"How we chose, and the limits":"قاعدة الاختيار والحدود";
+  var ul=document.querySelector("main > .card ul.chk");
+  if(ul) ul.innerHTML = en
+    ? "<li>We picked companies with a public third-party source: a certificate or independent test, an official listing, a security advisory, or a published government decision.</li><li>We do not rank companies and do not say who is strongest. Where a market figure appears, we say who reported it.</li><li>A flaw in a product does not mean the company is bad; every product has flaws. We mention it because it happened, is documented and had an effect.</li><li>Government decisions are reported as their source published them, and we do not judge them.</li><li>An item with no source did not make the list. So some companies have only one side, and we say so plainly. What a company says about itself is flagged.</li>"
+    : "<li>اخترنا شركات يتوفر عنها مصدر عام من طرف ثالث: شهادة أو اختبار مستقل، أو إدراج رسمي، أو إشعار أمني، أو قرار حكومي منشور.</li><li>لا نرتب الشركات ولا نقول من الأقوى. وحيث ورد رقم سوق نذكر من نقله.</li><li>الثغرة في منتج لا تعني أن الشركة سيئة، فالمنتجات كلها فيها ثغرات. نذكرها لأنها وقعت وموثقة وكان لها أثر.</li><li>القرارات الحكومية منقولة كما نشرها مصدرها، ولا نصدر حكماً عليها.</li><li>بند بلا مصدر لم يدخل. لذلك بعض الشركات لها جانب واحد فقط، ونكتب ذلك صراحة. ما تذكره الشركة عن نفسها يُنبَّه إليه.</li>";
+  var h2=document.querySelector("main > h2"); if(h2) h2.textContent = en?"What Soor took from this, and how it answers the weaknesses":"ماذا أخذ سور، وكيف يرد على نقاط الضعف";
+  if(leads[1]) leads[1].textContent = en?"Each row ties something we saw in the comparison to something that actually exists in Soor.":"كل صف يربط ما رأيناه في المقارنة بشيء موجود فعلاً في سور.";
+}
+window.soorRerender=function(){ renderBenchChrome(); renderBench(); };
+renderBenchChrome(); renderBench();
+</script><div class="legal-notice" data-t="foot.legal" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
 </body></html>
