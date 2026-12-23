@@ -122,34 +122,24 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === (en ? "en" : "ar")));
     });
     if (typeof window.soorRerender === "function") window.soorRerender();
+    try { sweep(); } catch (e) {}
   }
 
 
   /* كنس أي عنصر [data-t] اتزرع بعد تبديل اللغة (هيدر/فوتر بيتحقنوا متأخر).
-     حارس ضد الحلقة: بنكتب بس لما النص يختلف، وبنسيب المراقب ساكت أثناء الكتابة. */
-  var sweeping = false, sweepTimer = null;
+     بينفّذ مرة واحدة عند التحميل ومرة بعد كل تبديل لغة — مفيش مراقب، عشان مايبقاش فيه حلقة. */
   function sweep() {
-    if (sweeping) return;
-    sweeping = true;
     var en = lang() === "en";
     document.querySelectorAll("[data-t]").forEach(function (el) {
       if (!el.hasAttribute("data-ar")) el.setAttribute("data-ar", el.innerHTML);
       var k = el.getAttribute("data-t");
       var want = en && EN[k] ? EN[k] : el.getAttribute("data-ar");
-      if (el.innerHTML !== want) el.innerHTML = want;
+      if (el.children.length === 0 && el.innerHTML !== want) el.innerHTML = want;
     });
-    setTimeout(function () { sweeping = false; }, 0);
-  }
-  function scheduleSweep() {
-    if (sweepTimer) return;
-    sweepTimer = setTimeout(function () { sweepTimer = null; sweep(); }, 30);
   }
   window.SOOR_SWEEP = sweep;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(sweep, 0); });
   else setTimeout(sweep, 0);
-  try {
-    new MutationObserver(scheduleSweep).observe(document.body, { childList: true, subtree: true });
-  } catch (e) {}
   function initialLang() {
     var q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "ar") return q;
