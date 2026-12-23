@@ -125,22 +125,31 @@
   }
 
 
-  /* كنس أي عنصر [data-t] اتزرع بعد تبديل اللغة (هيدر/فوتر بيتحقنوا متأخر) */
+  /* كنس أي عنصر [data-t] اتزرع بعد تبديل اللغة (هيدر/فوتر بيتحقنوا متأخر).
+     حارس ضد الحلقة: بنكتب بس لما النص يختلف، وبنسيب المراقب ساكت أثناء الكتابة. */
+  var sweeping = false, sweepTimer = null;
   function sweep() {
+    if (sweeping) return;
+    sweeping = true;
     var en = lang() === "en";
     document.querySelectorAll("[data-t]").forEach(function (el) {
       if (!el.hasAttribute("data-ar")) el.setAttribute("data-ar", el.innerHTML);
       var k = el.getAttribute("data-t");
-      el.innerHTML = en && EN[k] ? EN[k] : el.getAttribute("data-ar");
+      var want = en && EN[k] ? EN[k] : el.getAttribute("data-ar");
+      if (el.innerHTML !== want) el.innerHTML = want;
     });
+    setTimeout(function () { sweeping = false; }, 0);
+  }
+  function scheduleSweep() {
+    if (sweepTimer) return;
+    sweepTimer = setTimeout(function () { sweepTimer = null; sweep(); }, 30);
   }
   window.SOOR_SWEEP = sweep;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(sweep, 0) });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(sweep, 0); });
   else setTimeout(sweep, 0);
   try {
-    new MutationObserver(function(){ sweep() }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(scheduleSweep).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
-
   function initialLang() {
     var q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "ar") return q;
