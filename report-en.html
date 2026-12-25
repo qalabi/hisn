@@ -1,0 +1,46 @@
+<!doctype html><html lang="en" dir="ltr" data-bi="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b6b4d"><meta property="og:type" content="website"><meta property="og:site_name" content="سور"><meta property="og:title" content="تقرير الحزمة | سور"><meta property="og:description" content="تقرير قابل للطباعة للحزمة المختارة."><meta property="og:url" content="https://qalabi.github.io/hisn/report.html"><title>تقرير الحزمة | سور</title><meta name="description" content="تقرير قابل للطباعة للحزمة المختارة."><link rel="stylesheet" href="fonts.css?v=20"><link rel="stylesheet" href="style.css?v=20"><style id="typeScale">/* مقياس تايبوغرافي واحد: ٦ أحجام عناوين + ٣ للنص */
+html{font-size:16px}
+body{font-size:15px;line-height:1.7}
+h1,h2,h3,h4,h5,h6{margin-block-start:0;line-height:1.25}
+h1{font-size:clamp(28px,2.4vw + 20px,52px) !important}
+h2{font-size:clamp(24px,1.9vw + 18px,40px) !important}
+h3{font-size:clamp(20px,1.3vw + 16px,30px) !important}
+h4{font-size:clamp(18px,0.9vw + 15px,24px) !important}
+h5{font-size:clamp(16px,0.5vw + 15px,20px) !important}
+h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
+.lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
+small,.note,.muted{font-size:13px}
+</style>
+<link rel="stylesheet" href="brand/identity.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://qalabi.github.io/hisn/report-en.html"><link rel="alternate" hreflang="ar" href="https://qalabi.github.io/hisn/report.html"><link rel="alternate" hreflang="en" href="https://qalabi.github.io/hisn/report-en.html"><link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/hisn/report.html"></head><body><main class="wrap">
+<div id="rp"></div>
+</main><script src="i18n.js?v=5"></script><script src="data.js?v=4"></script><script src="common.js?v=4"></script><script>
+function renderReport(){
+  soorChrome("report.html");
+  const en = !!(window.SOOR_LANG && SOOR_LANG.lang && SOOR_LANG.lang()==="en");
+  const L1 = en ? {
+    empty:"<h1>Package report</h1><p class=lead>You have not chosen a package yet.</p><a class=btn href=index.html>Build your package</a>",
+    h1:"Protection package report: ", date:"Date: ", opts:" · Options: ", print:"Print or save as PDF",
+    s1:"1. The package", s2:"2. Deployment plan", s3:"3. Baseline", s4:"4. Incident guide",
+    note:"Soor. Tool licences as shown in their official sources on 4 December 2026."
+  } : {
+    empty:"<h1>تقرير الحزمة</h1><p class=lead>لم تختر حزمة بعد.</p><a class=btn href=index.html>ابنِ حزمتك</a>",
+    h1:"تقرير حزمة الحماية: ", date:"التاريخ: ", opts:" · الخيارات: ", print:"طباعة أو حفظ PDF",
+    s1:"1. الحزمة", s2:"2. خطة النشر", s3:"3. خط الأساس", s4:"4. دليل الحادث",
+    note:"سور. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026."
+  };
+  const sep = en ? ", " : "، ";
+  const el=document.getElementById("rp");
+  const s=parse();
+  document.title = en ? "Package report | Soor" : "تقرير الحزمة | سور";
+  if(!s.p){el.innerHTML=L1.empty;return}
+  const st=build(s.p,s.o,s.t);
+  const ttl=(s.k?(en&&TYPES[s.k].en?TYPES[s.k].en:TYPES[s.k].n):(en&&PROFILES[s.p].en?PROFILES[s.p].en:PROFILES[s.p].n))+(s.t?" · "+(en?"tier ":"باقة ")+(en&&TIERS[s.t].en?TIERS[s.t].en:TIERS[s.t].n):"");
+  const d=new Date().toLocaleDateString(en?"en-GB":"ar-EG-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});
+  el.innerHTML="<h1>"+L1.h1+ttl+"</h1><p class=lead>"+L1.date+d+(s.o.length?L1.opts+s.o.map(k=>(en&&OPTIONS[k].en?OPTIONS[k].en:OPTIONS[k].n)).join(sep):"")+"</p><p class=noprint><button onclick=print()>"+L1.print+"</button></p><h2>"+L1.s1+"</h2>"+stackHTML(st)+"<h2>"+L1.s2+"</h2>"+planHTML(st)+"<h2>"+L1.s3+"</h2>"+LAYERS.filter(L=>st[L.id]).map(L=>"<div class=card><h3>"+(en&&L.en?L.en:L.n)+"</h3><ul class=chk>"+((en&&typeof BASELINE_EN!=="undefined"&&BASELINE_EN[L.id])?BASELINE_EN[L.id]:BASELINE[L.id]).map(x=>"<li>"+x+"</li>").join("")+"</ul></div>").join("")+"<h2>"+L1.s4+"</h2>"+RUNBOOK.map(x=>{var t=(en&&x.tEn)?x.tEn:x.t,ss=(en&&x.sEn)?x.sEn:x.s;return "<div class=card><h3>"+t+"</h3><ul class=chk>"+ss.map(y=>"<li>"+y+"</li>").join("")+"</ul></div>"}).join("")+"<p class=note>"+L1.note+"</p>";
+}
+window.soorRerender = renderReport;
+renderReport();
+</script><div class="legal-notice" data-t="foot.legal" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 سور · Hisn — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي..</div>
+</body></html>

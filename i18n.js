@@ -143,7 +143,10 @@
   function initialLang() {
     var q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "ar") return q;
-    try { return localStorage.getItem(KEY) === "en" ? "en" : "ar"; } catch (e) { return "ar"; }
+    try { if (localStorage.getItem(KEY) === "en") return "en"; if (localStorage.getItem(KEY) === "ar") return "ar"; } catch (e) {}
+    var declared = document.documentElement.getAttribute("lang");
+    if (declared === "en" || declared === "ar") return declared;
+    return "ar";
   }
 
   window.SOOR_LANG = { EN: EN, lang: lang, t: t, fill: fill, nTools: nTools, setLang: setLang, initial: initialLang() };
