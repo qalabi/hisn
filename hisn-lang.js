@@ -27,6 +27,12 @@
     var k = norm(t), v = D[k];
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
     if (v !== undefined) return lead + v + trail;
+    /* شرطة في الأول: «— الهوية وكلمات المرور» (جزء تاني من سطر مركّب) */
+    var leadDash = /^([—–])\s*(.+)$/.exec(k);
+    if (leadDash) {
+      var ld = D[norm(leadDash[2])];
+      if (ld !== undefined) return lead + leadDash[1] + ' ' + ld + trail;
+    }
     /* «المصدر: …» — بادئة معروفة + بقية معروفة */
     var ci = k.indexOf(': ');
     if (ci > 0) {
