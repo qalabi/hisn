@@ -349,6 +349,26 @@
   "عرض {0} من {1} أداة": "Affichage de {0} sur {1} outils",
   "مفيش نتائج.": "Aucun résultat.",
   "تنبيه: أرشف مالك المستودع المشروع وأصبح للقراءة فقط. لا تعتمد عليه دون التأكد من بديل.": "Attention : le propriétaire du dépôt a archivé le projet, qui est désormais en lecture seule. Ne vous y appuyez pas sans avoir vérifié une alternative.",
-  "تنبيه: آخر تعديل في المستودع كان في {0}. الأفضل البحث عن بديل نشط.": "Attention : la dernière modification du dépôt date du {0}. Mieux vaut chercher une alternative active."
+  "تنبيه: آخر تعديل في المستودع كان في {0}. الأفضل البحث عن بديل نشط.": "Attention : la dernière modification du dépôt date du {0}. Mieux vaut chercher une alternative active.",
+  "الحوكمة والسياسات": "Gouvernance et politiques",
+  "تحديد من المسؤول عن الأمن وما القواعد، قبل اختيار أي أداة.": "Définir qui est responsable de la sécurité et quelles sont les règles, avant de choisir le moindre outil.",
+  "جرد الأصول": "Inventaire des actifs",
+  "معرفة ما تملكه: أجهزة، خوادم، حسابات، نطاقات، وأين تقع البيانات الحساسة.": "Savoir ce que vous possédez : appareils, serveurs, comptes, domaines, et où se trouvent les données sensibles.",
+  "الهوية والوصول": "Identité et accès",
+  "أن يدخل الأنظمة من يحق له فقط، وبأقل صلاحية لازمة.": "Que seules les personnes autorisées entrent dans les systèmes, avec le minimum de droits nécessaires.",
+  "حماية الشبكة والأجهزة": "Protection du réseau et des appareils",
+  "إغلاق الأبواب المفتوحة على الشبكة وحماية كل جهاز.": "Fermer les portes ouvertes sur le réseau et protéger chaque appareil.",
+  "حماية البيانات والنسخ الاحتياطي": "Protection des données et sauvegarde",
+  "ألا تضيع البيانات ولا تُقرأ لو سُرقت.": "Que les données ne se perdent pas et ne se lisent pas si elles sont volées.",
+  "الثغرات والتحديثات": "Vulnérabilités et mises à jour",
+  "سدّ الثغرات المعروفة قبل أن يستغلها أحد.": "Combler les vulnérabilités connues avant que quelqu'un les exploite.",
+  "أن تعرف بسرعة أن شيئاً غريباً حدث.": "Savoir vite que quelque chose d'inhabituel s'est produit.",
+  "الاستجابة والتعافي": "Réponse et rétablissement",
+  "أن تعرف ماذا تفعل في أول ساعة من الحادث.": "Savoir quoi faire dans la première heure d'un incident.",
+  "الوعي والتدريب": "Sensibilisation et formation",
+  "الموظف هو الهدف الأول لرسائل التصيد.": "Le salarié est la première cible des courriels de phishing (phishing).",
+  "ما يفعله قطاع الأمن في هذه المرحلة": "Ce que fait le secteur de la sécurité à cette étape",
+  "تقرير الحزمة": "Rapport de formule",
+  "لم تختر حزمة بعد.": "Vous n'avez pas encore choisi de formule."
  }
 }
