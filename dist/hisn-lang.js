@@ -11,14 +11,16 @@
   var RULES = [];
   Object.keys(D).forEach(function (k) {
     if (k.indexOf('{') < 0) return;
-    var segs = k.split(/(\{\d\})/);
+    var segs = k.split(/(\{\d+\}|\{[a-z]+\})/);
     var re = '', n = 0;
     for (var i = 0; i < segs.length; i++) {
-      if (/^\{\d\}$/.test(segs[i])) { re += '(.+?)'; n++; }
+      if (/^\{\d+\}$|^\{[a-z]+\}$/.test(segs[i])) { re += '(.+?)'; n++; }
       else re += esc(segs[i]);
     }
     if (!n) return;
-    RULES.push({ rx: new RegExp('^' + re + '$'), out: D[k], n: n });
+    var names = [];
+    for (var q = 0; q < segs.length; q++) { var mm = /^\{([^}]+)\}$/.exec(segs[q]); if (mm) names.push(mm[1]); }
+    RULES.push({ rx: new RegExp('^' + re + '$'), out: D[k], n: n, names: names });
   });
   RULES.sort(function (a, b) { return b.rx.source.length - a.rx.source.length; });
   function tr(t) {
@@ -28,8 +30,11 @@
     for (var i = 0; i < RULES.length; i++) {
       var m = RULES[i].rx.exec(k);
       if (m) {
-        var out = RULES[i].out;
-        for (var j = m.length - 1; j >= 1; j--) out = out.split('{' + (j - 1) + '}').join(tr(m[j]));
+        var out = RULES[i].out, names = RULES[i].names;
+        for (var j = m.length - 1; j >= 1; j--) {
+          out = out.split('{' + names[j - 1] + '}').join(tr(m[j]));
+          out = out.split('{' + (j - 1) + '}').join(tr(m[j]));
+        }
         return lead + out + trail;
       }
     }

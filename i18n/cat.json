@@ -178,6 +178,26 @@
   "{0}. خط الأساس — {1}": "{0}. Base de référence — {1}",
   "الدرجة": "Niveau",
   "الأدوات": "Outils",
-  "المشمول": "Inclus"
+  "المشمول": "Inclus",
+  "باقة {tier}": "Formule {tier}",
+  "اختر باقة {tier}": "Choisir la formule {tier}",
+  "الأدوات في هذه الباقة ({n})": "Outils de cette formule ({n})",
+  "تقرير حزمة الحماية: {type} · باقة {tier}": "Rapport de formule : {type} · Formule {tier}",
+  "لا أداة إضافية لهذا النوع": "Aucun outil supplémentaire pour ce type",
+  "اشترِ الآن": "Acheter maintenant",
+  "الاعتمادات": "Certifications",
+  "أرقام": "Chiffres",
+  "2. خطة النشر": "2. Plan de déploiement",
+  "3. خط الأساس": "3. Base de référence",
+  "الباقي — خطة النشر وخط الأساس لكل طبقة، ودليل الحادث — بيظهر كامل في التقرير المطبوع.": "Le reste — plan de déploiement et base de référence pour chaque couche, et guide d'incident — apparaît en entier dans le rapport imprimé.",
+  "افتح التقرير كامل": "Ouvrir le rapport complet",
+  "أنشئ قائمة بكل الحسابات المهمة (بريد، استضافة، بنك، مستودع الكود). فعّل التحقق بخطوتين عليها، وانقل كلمات المرور إلى مدير واحد بكلمة مرور رئيسية طويلة.": "Dressez la liste de tous les comptes importants (mail, hébergement, banque, dépôt de code). Activez l'authentification à deux facteurs (MFA) dessus, et déplacez les mots de passe vers un seul gestionnaire protégé par une longue phrase de passe.",
+  "كل حساب في القائمة له كلمة مرور فريدة مخزنة في المدير": "Chaque compte de la liste a un mot de passe unique, stocké dans le gestionnaire",
+  "حسابات البريد والاستضافة عليها تحقق بخطوتين": "Les comptes mail et hébergement ont l'authentification à deux facteurs (MFA)",
+  "كلمة مرور رئيسية لا تقل عن 14 حرفاً، عبارة طويلة أفضل من كلمة معقدة قصيرة": "Phrase de passe principale d'au moins 14 caractères : une phrase longue vaut mieux qu'un mot court et complexe",
+  "كلمة مرور فريدة لكل حساب، تولدها الأداة ولا تكتبها بيدك": "Un mot de passe unique par compte, généré par l'outil, jamais tapé à la main",
+  "تحقق بخطوتين على البريد والاستضافة والمستودعات أولاً": "Authentification à deux facteurs (MFA) d'abord sur le mail, l'hébergement et les dépôts de code",
+  "كل حساب مهم له كلمة مرور فريدة في المدير": "Chaque compte important a un mot de passe unique dans le gestionnaire",
+  "النسخ الاحتياطي يعمل وتم اختبار الاستعادة": "La sauvegarde (backup) fonctionne et la restauration a été testée"
  }
 }
