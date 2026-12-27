@@ -198,6 +198,8 @@
   "كلمة مرور فريدة لكل حساب، تولدها الأداة ولا تكتبها بيدك": "Un mot de passe unique par compte, généré par l'outil, jamais tapé à la main",
   "تحقق بخطوتين على البريد والاستضافة والمستودعات أولاً": "Authentification à deux facteurs (MFA) d'abord sur le mail, l'hébergement et les dépôts de code",
   "كل حساب مهم له كلمة مرور فريدة في المدير": "Chaque compte important a un mot de passe unique dans le gestionnaire",
-  "النسخ الاحتياطي يعمل وتم اختبار الاستعادة": "La sauvegarde (backup) fonctionne et la restauration a été testée"
+  "النسخ الاحتياطي يعمل وتم اختبار الاستعادة": "La sauvegarde (backup) fonctionne et la restauration a été testée",
+  "2. خطة النشر — الهوية وكلمات المرور": "2. Plan de déploiement — Identité et mots de passe",
+  "3. خط الأساس — الهوية وكلمات المرور": "3. Base de référence — Identité et mots de passe"
  }
 }
