@@ -322,6 +322,20 @@
   "ألعاب تعليمية تبدأ بسطر الأوامر وتتدرج في الصعوبة.": "Jeux pédagogiques qui commencent en ligne de commande et montent en difficulté.",
   "منصة مسابقات CTF تعليمية مجانية بتحديات متدرجة.": "Plateforme gratuite de compétitions CTF (CTF) avec des défis progressifs.",
   "تحديات للمدافعين مثل تحليل السجلات والذاكرة، أغلبها مجاني.": "Défis pour les défenseurs, comme l'analyse de journaux et de mémoire ; la plupart gratuits.",
-  "توزيعة لينكس بمئات أدوات الأمن مثبتة. للاستخدام على أنظمتك أو بإذن فقط.": "Distribution Linux avec des centaines d'outils de sécurité installés. À utiliser sur vos systèmes ou avec autorisation seulement."
+  "توزيعة لينكس بمئات أدوات الأمن مثبتة. للاستخدام على أنظمتك أو بإذن فقط.": "Distribution Linux avec des centaines d'outils de sécurité installés. À utiliser sur vos systèmes ou avec autorisation seulement.",
+  "مسح الشبكات ومراقبتها": "Analyse et surveillance du réseau",
+  "كلمات المرور والأسرار": "Mots de passe et secrets",
+  "التشفير والخصوصية": "Chiffrement et vie privée",
+  "حماية الأجهزة ومكافحة الفيروسات": "Protection des appareils et antivirus",
+  "تحليل السجلات وSIEM": "Analyse des journaux et SIEM",
+  "اختبار تطبيقات الويب": "Test d'applications web",
+  "فحص الثغرات": "Recherche de vulnérabilités",
+  "التحقيق الجنائي وتحليل البرمجيات الخبيثة": "Investigation forensique et analyse de logiciels malveillants",
+  "الاستخبارات من المصادر المفتوحة": "Renseignement d'origine ouverte (OSINT)",
+  "أمن الموبايل": "Sécurité mobile",
+  "التصيد والبريد": "Phishing et courriel",
+  "النسخ الاحتياطي": "Sauvegarde",
+  "التقوية وقوائم الامتثال": "Durcissement et référentiels de conformité",
+  "التعلم والمعامل": "Apprentissage et laboratoires"
  }
 }
