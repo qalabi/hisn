@@ -27,6 +27,13 @@
     var k = norm(t), v = D[k];
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
     if (v !== undefined) return lead + v + trail;
+    /* «المصدر: …» — بادئة معروفة + بقية معروفة */
+    var ci = k.indexOf(': ');
+    if (ci > 0) {
+      var pre = k.slice(0, ci + 1), rest = k.slice(ci + 2);
+      var pv2 = D[norm(pre)], rv2 = D[norm(rest)];
+      if (pv2 !== undefined && rv2 !== undefined) return lead + pv2 + ' ' + rv2 + trail;
+    }
     /* عناوين مرقّمة: «2. خطة النشر» — الرقم يفضل والبقية تتترجم */
     var num = /^(\d+)\.\s*(.+)$/.exec(k);
     if (num) {
