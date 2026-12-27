@@ -157,6 +157,17 @@
   "الأساس مع حماية الشبكة والأجهزة من الدخول والبرمجيات الخبيثة.": "Les bases plus la protection du réseau et des appareils contre les intrusions et les logiciels malveillants.",
   "كل الطبقات مع المراقبة والاتصال الآمن والأدوات الاختيارية.": "Toutes les couches, avec surveillance, communication sécurisée et outils optionnels.",
   "ثلاث درجات لنوع «{type}». كل درجة تحتوي ما قبلها.": "Trois niveaux pour « {type} ». Chaque niveau contient le précédent.",
-  "اختر ما تحميه ثم درجة الحماية. كل درجة تحتوي ما قبلها.": "Choisissez ce que vous protégez, puis le niveau. Chaque niveau contient le précédent."
+  "اختر ما تحميه ثم درجة الحماية. كل درجة تحتوي ما قبلها.": "Choisissez ce que vous protégez, puis le niveau. Chaque niveau contient le précédent.",
+  "ثلاث درجات لنوع «{0}». كل درجة تحتوي ما قبلها.": "Trois niveaux pour « {0} ». Chaque niveau contient le précédent.",
+  "باقة {0}": "Formule {0}",
+  "اختر باقة {0}": "Choisir la formule {0}",
+  "الأدوات في هذه الباقة ({0})": "Outils de cette formule ({0})",
+  "أداة واحدة": "1 outil",
+  "أداتان": "2 outils",
+  "{0} أدوات": "{0} outils",
+  "{0} أداة": "{0} outils",
+  "الأدوات الأساسية:": "Outils de base :",
+  "ابدأ بـ:": "Commencer par :",
+  "تحقق بعد الانتهاء:": "À vérifier une fois terminé :"
  }
 }

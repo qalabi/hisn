@@ -6,11 +6,25 @@
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1 };
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* قوالب: أي مفتاح فيه {0} بيتطابق مع النص اللي مكانه أي حاجة */
+  var RULES = [];
+  Object.keys(D).forEach(function (k) {
+    if (k.indexOf('{0}') < 0) return;
+    var parts = k.split('{0}');
+    var rx = new RegExp('^' + esc(parts[0]) + '(.+?)' + esc(parts[1] || '') + '$');
+    RULES.push({ rx: rx, out: D[k] });
+  });
+  RULES.sort(function (a, b) { return b.rx.source.length - a.rx.source.length; });
   function tr(t) {
     var k = norm(t), v = D[k];
-    if (v === undefined) return t;
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
-    return lead + v + trail;
+    if (v !== undefined) return lead + v + trail;
+    for (var i = 0; i < RULES.length; i++) {
+      var m = RULES[i].rx.exec(k);
+      if (m) return lead + RULES[i].out.split('{0}').join(tr(m[1])) + trail;
+    }
+    return t;
   }
   var seen = new WeakMap();
   function walk() {
