@@ -93,7 +93,9 @@
   };
   var KEY = "soor.lang";
 
-  function lang() { return document.documentElement.getAttribute("lang") === "en" ? "en" : "ar"; }
+  /* لو الصفحة مبنية بلغة مسار (/fr/ /de/ …) دي هي اللغة الثابتة: مفيش تبديل جوه الصفحة */
+  function fixed() { var f = window.HISN_LANG; return (f && f !== "ar" && f !== "en") ? f : null; }
+  function lang() { var f = fixed(); if (f) return f; return document.documentElement.getAttribute("lang") === "en" ? "en" : "ar"; }
   function t(k, ar) { var v = EN[k]; return lang() === "en" && v ? v : ar; }
   function fill(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? map[k] : m; }); }
   function nTools(n) {
@@ -106,6 +108,8 @@
   var arDesc = descEl ? descEl.getAttribute("content") : "";
 
   function setLang(v) {
+    if (fixed() && v !== fixed()) return; /* التنقل بين اللغات بالمسارات، مش بالتبديل */
+    if (fixed()) return;
     var en = v === "en";
     var root = document.documentElement;
     root.setAttribute("lang", en ? "en" : "ar");
@@ -152,6 +156,8 @@
   window.SOOR_LANG = { EN: EN, lang: lang, t: t, fill: fill, nTools: nTools, setLang: setLang, initial: initialLang() };
   // الاتجاه واللغة مبكراً حتى لا تقفز الصفحة عند التحميل
   var init = initialLang();
-  document.documentElement.setAttribute("lang", init);
-  document.documentElement.setAttribute("dir", init === "en" ? "ltr" : "rtl");
+  if (!fixed()) {
+    document.documentElement.setAttribute("lang", init);
+    document.documentElement.setAttribute("dir", init === "en" ? "ltr" : "rtl");
+  }
 })();

@@ -18,7 +18,7 @@ function t(k,ar){return (window.SOOR_LANG&&SOOR_LANG.lang()==="en"&&SOOR_LANG.EN
 function soorChrome(active){
   window.__soorActive=active;
   const bi=document.documentElement.getAttribute("data-bi")==="1";
-  const cur=(window.SOOR_LANG&&SOOR_LANG.lang())||"ar";
+  const cur=window.HISN_LANG||((window.SOOR_LANG&&SOOR_LANG.lang())||"ar");
   document.querySelectorAll(".grp,header.top,footer").forEach(n=>n.remove());
   const pages=[["index.html",t("nav.packages","الباقات")],["baseline.html",t("nav.baseline","خط الأساس")],["runbook.html",t("nav.runbook","دليل الحادث")],["benchmark.html",t("nav.benchmark","المقارنة")],["system.html",t("nav.system","المنظومة")],["assess.html",t("nav.assess","التقييم")],["tools.html",t("nav.tools","مكتبة الأدوات")],["report.html",t("nav.report","التقرير")]];
   document.body.insertAdjacentHTML("afterbegin",
