@@ -39,13 +39,15 @@
     if (!sep && dm) { k = dm[1] + ' · ' + dm[2]; sep = ' · '; }
     if (sep) {
       var parts = k.split(sep), ch = false;
+      var all = true;
       for (var q = 0; q < parts.length; q++) {
         var pv = D[norm(parts[q])];
         if (pv !== undefined) { parts[q] = pv; ch = true; continue; }
         var sub = tr(parts[q]);  /* «2. خطة النشر» → القاعدة المرقّمة */
-        if (sub !== parts[q]) { parts[q] = sub; ch = true; }
+        if (sub !== parts[q]) { parts[q] = sub; ch = true; } else { all = false; }
       }
-      if (ch) return lead + parts.join(sep) + trail;
+      /* لو جزء واحد على الأقل مش مترجم: ما نخلطش لغتين في سطر واحد */
+      if (ch && all) return lead + parts.join(sep) + trail;
     }
     for (var i = 0; i < RULES.length; i++) {
       var m = RULES[i].rx.exec(k);
