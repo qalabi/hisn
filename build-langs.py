@@ -21,7 +21,9 @@ def url(page, lang):
         return BASE + '/' if page == 'index' else BASE + '/' + page + '.html'
     if lang == 'en':
         return BASE + '/index-en.html' if page == 'index' else BASE + '/' + page + '-en.html'
-    return BASE + '/' + lang + '/' + ('index.html' if page == 'index' else page + '.html')
+    if page == 'index':
+        return BASE + '/' + lang + '/'   # صيغة واحدة: الشرطة في التلاتة (canonical · hreflang · sitemap)
+    return BASE + '/' + lang + '/' + page + '.html'
 
 
 def link_target(name, lang):
