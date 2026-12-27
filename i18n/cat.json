@@ -336,6 +336,17 @@
   "التصيد والبريد": "Phishing et courriel",
   "النسخ الاحتياطي": "Sauvegarde",
   "التقوية وقوائم الامتثال": "Durcissement et référentiels de conformité",
-  "التعلم والمعامل": "Apprentissage et laboratoires"
+  "التعلم والمعامل": "Apprentissage et laboratoires",
+  "الكل": "Tous",
+  "ويندوز": "Windows",
+  "لينكس": "Linux",
+  "ماك": "macOS",
+  "أندرويد": "Android",
+  "ويب": "Web",
+  "مبتدئ": "Débutant",
+  "يحتاج سطر أوامر": "Nécessite une ligne de commande",
+  "يحتاج خادماً": "Nécessite un serveur",
+  "عرض {0} من {1} أداة": "Affichage de {0} sur {1} outils",
+  "مفيش نتائج.": "Aucun résultat."
  }
 }
