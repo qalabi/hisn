@@ -44,6 +44,8 @@
     var sep = k.indexOf(' · ') > -1 ? ' · ' : null;
     var dm = sep ? null : /^(.+?)\s*[—–-]\s*(.+)$/.exec(k);
     if (!sep && dm) { k = dm[1] + ' · ' + dm[2]; sep = ' · '; }
+    var trailSep = '';
+    if (sep && (k.slice(-3) === ' · ' || k.slice(-3) === ' — ')) { trailSep = k.slice(-3); k = k.slice(0, -3); }
     if (sep) {
       var parts = k.split(sep), ch = false;
       var all = true;
@@ -54,7 +56,7 @@
         if (sub !== parts[q]) { parts[q] = sub; ch = true; } else { all = false; }
       }
       /* لو جزء واحد على الأقل مش مترجم: ما نخلطش لغتين في سطر واحد */
-      if (ch && all) return lead + parts.join(sep) + trail;
+      if (ch && all) return lead + parts.join(sep) + trailSep + trail;
     }
     for (var i = 0; i < RULES.length; i++) {
       var m = RULES[i].rx.exec(k);
