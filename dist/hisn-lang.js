@@ -33,14 +33,15 @@
       var nv = D[norm(num[2])];
       if (nv !== undefined) return lead + num[1] + '. ' + nv + trail;
     }
-    /* سطور مركّبة بـ« · » (تصنيف · مستوى · منصات): نترجم كل جزء لوحده */
-    if (k.indexOf(' · ') > -1) {
-      var parts = k.split(' · '), ch = false;
+    /* سطور مركّبة بـ« · » أو « — »: نترجم كل جزء لوحده */
+    var sep = k.indexOf(' · ') > -1 ? ' · ' : (k.indexOf(' — ') > -1 ? ' — ' : null);
+    if (sep) {
+      var parts = k.split(sep), ch = false;
       for (var q = 0; q < parts.length; q++) {
         var pv = D[norm(parts[q])];
         if (pv !== undefined) { parts[q] = pv; ch = true; }
       }
-      if (ch) return lead + parts.join(' · ') + trail;
+      if (ch) return lead + parts.join(sep) + trail;
     }
     for (var i = 0; i < RULES.length; i++) {
       var m = RULES[i].rx.exec(k);

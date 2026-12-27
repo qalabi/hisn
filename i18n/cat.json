@@ -403,6 +403,9 @@
   "لا ينطبق": "Sans objet",
   "ملاحظة (اختياري)": "Note (facultatif)",
   "ابنِ حزمتك": "Composez votre formule",
-  "الضوابط الأساسية": "Contrôles de base"
+  "الضوابط الأساسية": "Contrôles de base",
+  "خطة النشر": "Plan de déploiement",
+  "المزامنة السحابية": "Synchronisation cloud",
+  "تمت الإجابة على {0} من {1} سؤالاً": "{0} réponses sur {1} questions"
  }
 }
