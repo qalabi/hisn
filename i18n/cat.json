@@ -168,6 +168,16 @@
   "{0} أداة": "{0} outils",
   "الأدوات الأساسية:": "Outils de base :",
   "ابدأ بـ:": "Commencer par :",
-  "تحقق بعد الانتهاء:": "À vérifier une fois terminé :"
+  "تحقق بعد الانتهاء:": "À vérifier une fois terminé :",
+  "الطبقة": "Couche",
+  "خطة النشر والتقرير": "Plan de déploiement et rapport",
+  "أدوات اختيارية": "Outils optionnels",
+  "تقرير حزمة الحماية: {0} · باقة {1}": "Rapport de formule : {0} · Formule {1}",
+  "التاريخ · الحزمة · خطة النشر · خط الأساس · دليل الحادث": "Date · Formule · Plan de déploiement · Base de référence · Guide d'incident",
+  "{0}. خطة النشر — {1}": "{0}. Plan de déploiement — {1}",
+  "{0}. خط الأساس — {1}": "{0}. Base de référence — {1}",
+  "الدرجة": "Niveau",
+  "الأدوات": "Outils",
+  "المشمول": "Inclus"
  }
 }
