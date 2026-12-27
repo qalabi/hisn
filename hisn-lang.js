@@ -41,8 +41,8 @@
       if (nv !== undefined) return lead + num[1] + '. ' + nv + trail;
     }
     /* سطور مركّبة بـ« · » أو « — »: نترجم كل جزء لوحده */
-    var sep = k.indexOf(' · ') > -1 ? ' · ' : null;
-    var dm = sep ? null : /^(.+?)\s*[—–-]\s*(.+)$/.exec(k);
+    var sep = (k.indexOf(' · ') > -1 || /[·—]$/.test(k) || / [—–] /.test(k)) ? ' · ' : null;
+    var dm = (sep && k.indexOf(' · ') < 0) ? /^(.+?)\s*[—–-]\s*(.+)$/.exec(k) : null;
     if (!sep && dm) { k = dm[1] + ' · ' + dm[2]; sep = ' · '; }
     var trailSep = '';
     if (sep && /[·—]$/.test(k)) { trailSep = ' ' + k.slice(-1) + ' '; k = k.replace(/\s*[·—]$/, ''); }
