@@ -114,12 +114,13 @@ def fix_head(html, page, lang):
 def runtime(html, page, lang):
     data = json.dumps(cat[lang], ensure_ascii=False).replace('</', '<\\/')
     boot = ('<script>window.HISN_LANG=%s;window.HISN_DICT=%s;</script>'
-            '<script src="%s/hisn-lang.js?v=1" defer></script>') % (json.dumps(lang), data, BASE)
+            '<script src="%s/hisn-lang.js?v=2" defer></script>') % (json.dumps(lang), data, BASE)
     redirect = ("<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);"
                 "if(m&&m[1]!=='%s'){var p=location.pathname.split('/').pop()||'index.html';"
                 "var b='%s/';location.replace(b+(m[1]==='ar'?'':(m[1]==='en'?p.replace(/\\.html$/,'-en.html'):m[1]+'/'+p))+location.hash);}})();</script>") % (lang, BASE)
-    html = html.replace('</head>', redirect + '</head>', 1)
-    return html.replace('</body>', boot + '</body>', 1)
+    # اللغة لازم تتعرّف قبل أي سكربت في الهيد (i18n.js بيسأل عنها)
+    html = html.replace('</head>', redirect + boot + '</head>', 1)
+    return html
 
 
 def sitemap():
