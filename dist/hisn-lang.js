@@ -23,7 +23,9 @@
     RULES.push({ rx: new RegExp('^' + re + '$'), out: D[k], n: n, names: names });
   });
   RULES.sort(function (a, b) { return b.rx.source.length - a.rx.source.length; });
-  function tr(t) {
+  function tr(t, d) {
+    d = d || 0;
+    if (d > 3) return t;  /* حاجز ضد أي عودية لا نهائية */
     var k = norm(t), v = D[k];
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
     if (v !== undefined) return lead + v + trail;
@@ -58,7 +60,7 @@
       for (var q = 0; q < parts.length; q++) {
         var pv = D[norm(parts[q])];
         if (pv !== undefined) { parts[q] = pv; ch = true; continue; }
-        var sub = tr(parts[q]);  /* «2. خطة النشر» → القاعدة المرقّمة */
+        var sub = tr(parts[q], d + 1);  /* «2. خطة النشر» → القاعدة المرقّمة */
         if (sub !== parts[q]) { parts[q] = sub; ch = true; } else { all = false; }
       }
       /* لو جزء واحد على الأقل مش مترجم: ما نخلطش لغتين في سطر واحد */
@@ -69,8 +71,8 @@
       if (m) {
         var out = RULES[i].out, names = RULES[i].names;
         for (var j = m.length - 1; j >= 1; j--) {
-          out = out.split('{' + names[j - 1] + '}').join(tr(m[j]));
-          out = out.split('{' + (j - 1) + '}').join(tr(m[j]));
+          out = out.split('{' + names[j - 1] + '}').join(tr(m[j], d + 1));
+          out = out.split('{' + (j - 1) + '}').join(tr(m[j], d + 1));
         }
         return lead + out + trail;
       }
