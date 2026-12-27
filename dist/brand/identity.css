@@ -1,0 +1,28 @@
+/* سور — الهوية البصرية: جرافيت + طوبي على رملي */
+:root{
+  --id-brand:#1A1F1D;--id-brand2:#0F1413;--id-brick:#B4452F;--id-sand:#F5F1E8;--id-stone:#6E7A72;
+  --bg:#F5F1E8;--panel:#FFFFFF;--panel2:#EDE8DD;--line:#E0D9CB;--text:#1A1F1D;--mut:#5F6A63;
+  --acc:#B4452F;--acc-ink:#FFFFFF;--warn:#8A5A12;--bad:#A8382C;
+  --ff-d:'IBM Plex Sans Arabic',system-ui,sans-serif;--ff-t:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1413;--panel:#161C1A;--panel2:#1E2624;--line:#2A322F;--text:#F2EFE7;--mut:#A6B0A9;--acc:#E0715A;--acc-ink:#120806;}
+}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-t)}
+h1,h2,h3{letter-spacing:-.012em}
+a{color:var(--id-brick)}
+.kicker{color:var(--id-brick);font-weight:700}
+.kicker::before{content:"";display:inline-block;width:22px;height:22px;margin-inline-end:8px;vertical-align:-5px;background:url(mark.svg) center/contain no-repeat}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.card{border-top:2px solid #E7DCC9}
+.card:hover{border-top-color:var(--id-brick)}
+.sec-head{border-inline-start:4px solid var(--id-brick);padding-inline-start:10px}
+.note{background:#FBF7EE;border:1px solid var(--line);border-inline-start:3px solid var(--id-brick);border-radius:10px}
+.btn{background:var(--id-brand);color:#fff;border:1px solid var(--id-brand);border-radius:10px}
+.btn:hover{background:var(--id-brand2)}
+.btn.alt{background:transparent;color:var(--id-brand);border:1px solid var(--line)}
+.btn.alt:hover{border-color:var(--id-brick);color:var(--id-brick)}
+.pill,.pills .pill,.tag{border-radius:999px}
+.tier{border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tier:hover{border-color:var(--id-brick)}
+.legal-notice{border-top:1px solid var(--line);color:var(--mut)}

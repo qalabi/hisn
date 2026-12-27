@@ -1,5 +1,17 @@
 const SITES=[["قالبي — قوالب","https://qalabi.github.io/qalabi/"],["مدقّق","https://qalabi.github.io/invoice-check/"],["الوظائف","https://qalabi.github.io/jobs-site/"],["الترددات","https://qalabi.github.io/channel-frequencies/"],["منتدى الكتب","https://qalabi.github.io/books-forum/"],["دليل العيادات","https://qalabi.github.io/clinic-directory-world/"],["سكينة","https://qalabi.github.io/sakina/"],["سور","https://qalabi.github.io/hisn/"]];
 const LOGO='<img class="brand-mark" src="brand/mark-96.png" alt="" width="29" height="29">';
+const LANGS=["ar","en","fr","es","de","pt","ru","zh","hi","id","tr","ur"];
+const LANG_LABEL={ar:"عربي",en:"EN",fr:"FR",es:"ES",de:"DE",pt:"PT",ru:"RU",zh:"中文",hi:"हिन्दी",id:"ID",tr:"TR",ur:"اردو"};
+/* مسار نفس الصفحة بلغة تانية */
+function langHref(l){
+  var path=location.pathname.replace(/^\/hisn\//,"");
+  var m=/^(fr|es|de|pt|ru|zh|hi|id|tr|ur)\//.exec(path);
+  if(m)path=path.slice(m[0].length);
+  var stem=path.replace(/-en\.html$/,".html");
+  if(l==="ar")return "/hisn/"+(stem==="index.html"?"":stem)+location.search;
+  if(l==="en")return "/hisn/"+stem.replace(/\.html$/,"-en.html")+location.search;
+  return "/hisn/"+l+"/"+stem+location.search;
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* دالة ترجمة آمنة: تعمل عربية إن لم تُحمّل i18n.js */
 function t(k,ar){return (window.SOOR_LANG&&SOOR_LANG.lang()==="en"&&SOOR_LANG.EN[k])||ar}
@@ -11,16 +23,15 @@ function soorChrome(active){
   const pages=[["index.html",t("nav.packages","الباقات")],["baseline.html",t("nav.baseline","خط الأساس")],["runbook.html",t("nav.runbook","دليل الحادث")],["benchmark.html",t("nav.benchmark","المقارنة")],["system.html",t("nav.system","المنظومة")],["assess.html",t("nav.assess","التقييم")],["tools.html",t("nav.tools","مكتبة الأدوات")],["report.html",t("nav.report","التقرير")]];
   document.body.insertAdjacentHTML("afterbegin",
   '<header class="top"><div class="wrap"><a class="brand" href="index.html">'+LOGO+'<span>'+esc(t("brand.name","سور"))+'</span></a><nav>'+pages.map(p=>'<a href="'+p[0]+(p[0]=="report.html"?location.search:"")+'"'+(p[0]==active?' class="on" aria-current="page"':'')+'>'+esc(p[1])+'</a>').join("")+'</nav>'+
-  (bi?'<div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="'+(cur==="ar")+'">عربي</button><button type="button" data-lang="en" aria-pressed="'+(cur==="en")+'">EN</button></div>':'')+
+  (bi?'<div class="lang" role="group" aria-label="Language / اللغة">'+LANGS.map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(cur===l)+'">'+LANG_LABEL[l]+'</button>'}).join("")+'</div>':'')+
   '</div></header>');
   document.body.insertAdjacentHTML("beforeend",
   '<footer><div class="wrap">'+
   '<div class="fine">'+(shopOn()?t("foot.shop","سور موقع معلومات. الباقات الثلاث مجانية. الباقة المدفوعة تُشترى من صفحة المنتج على منصة بيع خارجية، ولا يتم أي دفع داخل هذا الموقع. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا."):t("foot.free","سور موقع مجاني للمعلومات. لا بيع ولا دفع ولا حسابات. تراخيص الأدوات كما ظهرت في مصادرها الرسمية بتاريخ 4 ديسمبر 2026، وقد تتغير، فراجع الرابط الرسمي قبل الاعتماد. لم نختبر الأدوات بأنفسنا."))+'</div></div></footer>');
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",function(){
     const v=b.getAttribute("data-lang");
-    if(!window.SOOR_LANG||v===SOOR_LANG.lang())return;
-    SOOR_LANG.setLang(v);
-    soorChrome(window.__soorActive);
+    if(v===cur)return;
+    location.href=langHref(v);
   }));
 }
 function parse(){const q=new URLSearchParams(location.search);const p=PROFILES[q.get("p")]?q.get("p"):null;const o=(q.get("o")||"").split(",").filter(x=>OPTIONS[x]);const k=TYPES[q.get("k")]?q.get("k"):null;const t=TIERS[q.get("t")]?q.get("t"):null;return{p,o,k,t}}
