@@ -7,13 +7,18 @@
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-  /* قوالب: أي مفتاح فيه {0} بيتطابق مع النص اللي مكانه أي حاجة */
+  /* قوالب: أي مفتاح فيه {0} أو {1} بيتطابق مع النص اللي مكانه أي حاجة */
   var RULES = [];
   Object.keys(D).forEach(function (k) {
-    if (k.indexOf('{0}') < 0) return;
-    var parts = k.split('{0}');
-    var rx = new RegExp('^' + esc(parts[0]) + '(.+?)' + esc(parts[1] || '') + '$');
-    RULES.push({ rx: rx, out: D[k] });
+    if (k.indexOf('{') < 0) return;
+    var segs = k.split(/(\{\d\})/);
+    var re = '', n = 0;
+    for (var i = 0; i < segs.length; i++) {
+      if (/^\{\d\}$/.test(segs[i])) { re += '(.+?)'; n++; }
+      else re += esc(segs[i]);
+    }
+    if (!n) return;
+    RULES.push({ rx: new RegExp('^' + re + '$'), out: D[k], n: n });
   });
   RULES.sort(function (a, b) { return b.rx.source.length - a.rx.source.length; });
   function tr(t) {
@@ -22,7 +27,11 @@
     if (v !== undefined) return lead + v + trail;
     for (var i = 0; i < RULES.length; i++) {
       var m = RULES[i].rx.exec(k);
-      if (m) return lead + RULES[i].out.split('{0}').join(tr(m[1])) + trail;
+      if (m) {
+        var out = RULES[i].out;
+        for (var j = m.length - 1; j >= 1; j--) out = out.split('{' + (j - 1) + '}').join(tr(m[j]));
+        return lead + out + trail;
+      }
     }
     return t;
   }
