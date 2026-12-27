@@ -399,6 +399,10 @@
   "هل ضُبط SPF وDKIM وDMARC لنطاق بريدكم؟": "SPF, DKIM et DMARC sont-ils configurés pour votre domaine de courriel ?",
   "نعم": "Oui",
   "جزئياً": "Partiellement",
-  "لا": "Non"
+  "لا": "Non",
+  "لا ينطبق": "Sans objet",
+  "ملاحظة (اختياري)": "Note (facultatif)",
+  "ابنِ حزمتك": "Composez votre formule",
+  "الضوابط الأساسية": "Contrôles de base"
  }
 }

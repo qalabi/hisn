@@ -27,6 +27,12 @@
     var k = norm(t), v = D[k];
     var lead = /^\s*/.exec(t)[0], trail = /\s*$/.exec(t)[0];
     if (v !== undefined) return lead + v + trail;
+    /* عناوين مرقّمة: «2. خطة النشر» — الرقم يفضل والبقية تتترجم */
+    var num = /^(\d+)\.\s*(.+)$/.exec(k);
+    if (num) {
+      var nv = D[norm(num[2])];
+      if (nv !== undefined) return lead + num[1] + '. ' + nv + trail;
+    }
     /* سطور مركّبة بـ« · » (تصنيف · مستوى · منصات): نترجم كل جزء لوحده */
     if (k.indexOf(' · ') > -1) {
       var parts = k.split(' · '), ch = false;
