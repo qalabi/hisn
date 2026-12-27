@@ -122,5 +122,5 @@ function init(r){
   $('clear').addEventListener('click',function(){if(!confirm(T('مسح كل الإجابات؟','Clear all answers?')))return;ans={};notes={};meta={};save();applyMeta();build();$('report').hidden=true;$('report').textContent=''});
 }
 window.__renderAssess=function(){build();if($('report')&&!$('report').hidden){report()}};
-Promise.all([fetch('data/system.json?v=4').then(function(r){return r.json()}),fetch('data/tools.json?v=4').then(function(r){return r.json()})]).then(init).catch(function(){$('err').hidden=false});
+Promise.all([fetch('/hisn/data/system.json?v=4').then(function(r){return r.json()}),fetch('/hisn/data/tools.json?v=4').then(function(r){return r.json()})]).then(init).catch(function(){$('err').hidden=false});
 })();

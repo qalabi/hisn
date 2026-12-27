@@ -22,7 +22,7 @@ function renderSystem(sys,tools){
   var m=/^#stage-(.+)$/.exec(location.hash);if(m){var e=document.getElementById('stage-'+m[1]);if(e){e.open=true;e.scrollIntoView()}}
 }
 window.__renderSystem=function(){ if(window.__sys) renderSystem(window.__sys, window.__tools||{}) };
-Promise.all([fetch('data/system.json?v=2').then(function(r){return r.json()}),fetch('data/tools.json?v=2').then(function(r){return r.json()})]).then(function(r){
+Promise.all([fetch('/hisn/data/system.json?v=2').then(function(r){return r.json()}),fetch('/hisn/data/tools.json?v=2').then(function(r){return r.json()})]).then(function(r){
   var sys=r[0],tools={};r[1].forEach(function(t){tools[t.id]=t});
   window.__sys=sys; window.__tools=tools;
   renderSystem(sys,tools);
