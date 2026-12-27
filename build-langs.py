@@ -26,13 +26,13 @@ def url(page, lang):
 
 def link_target(name, lang):
     if name == 'index.html':
-        return '/' if lang == 'ar' else ('/index-en.html' if lang == 'en' else '/' + lang + '/')
+        return '/hisn/' if lang == 'ar' else ('/hisn/index-en.html' if lang == 'en' else '/hisn/' + lang + '/')
     stem = name[:-5]
     if lang == 'ar':
-        return '/' + name
+        return '/hisn/' + name
     if lang == 'en':
-        return '/' + stem + '-en.html'
-    return '/' + lang + '/' + name
+        return '/hisn/' + stem + '-en.html'
+    return '/hisn/' + lang + '/' + name
 
 
 TAG = re.compile(r'<[^>]*>')
