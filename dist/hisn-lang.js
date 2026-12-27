@@ -39,7 +39,9 @@
       var parts = k.split(sep), ch = false;
       for (var q = 0; q < parts.length; q++) {
         var pv = D[norm(parts[q])];
-        if (pv !== undefined) { parts[q] = pv; ch = true; }
+        if (pv !== undefined) { parts[q] = pv; ch = true; continue; }
+        var sub = tr(parts[q]);  /* «2. خطة النشر» → القاعدة المرقّمة */
+        if (sub !== parts[q]) { parts[q] = sub; ch = true; }
       }
       if (ch) return lead + parts.join(sep) + trail;
     }
