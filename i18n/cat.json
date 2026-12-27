@@ -794,6 +794,16 @@
   "تم إنشاء التقرير أسفل الصفحة": "Le rapport a été généré en bas de la page",
   "تم استيراد الإجابات": "Les réponses ont été importées",
   "الملف غير صالح": "Fichier non valide",
-  "مسح كل الإجابات؟": "Effacer toutes les réponses ?"
+  "مسح كل الإجابات؟": "Effacer toutes les réponses ?",
+  "شركات أمن معلومات وتشفير من عدة دول، مع مزايا وعيوب موثقة بمصادر عامة، وما أخذه سور منها.": "Des entreprises de sécurité de l'information et de chiffrement de plusieurs pays, avec avantages et faiblesses documentés par des sources publiques, et ce que Soor en a retenu.",
+  "المصدر:": "Source :",
+  "رابط": "lien",
+  "مزايا موثقة": "Avantages documentés",
+  "لم نجد مصدراً عاماً يستوفي القاعدة.": "Nous n'avons pas trouvé de source publique remplissant la règle.",
+  "عيوب أو مخاطر موثقة": "Faiblesses ou risques documentés",
+  "من المقارنة:": "D'après la comparaison :",
+  "ما أخذه سور:": "Ce que Soor en a retenu :",
+  "الرد على نقطة الضعف:": "Réponse à cette faiblesse :",
+  "افتح في سور": "Ouvrir dans Soor"
  }
 }
