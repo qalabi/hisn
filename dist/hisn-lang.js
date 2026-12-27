@@ -45,7 +45,7 @@
     var dm = sep ? null : /^(.+?)\s*[—–-]\s*(.+)$/.exec(k);
     if (!sep && dm) { k = dm[1] + ' · ' + dm[2]; sep = ' · '; }
     var trailSep = '';
-    if (sep && (k.slice(-3) === ' · ' || k.slice(-3) === ' — ')) { trailSep = k.slice(-3); k = k.slice(0, -3); }
+    if (sep && /[·—]$/.test(k)) { trailSep = ' ' + k.slice(-1) + ' '; k = k.replace(/\s*[·—]$/, ''); }
     if (sep) {
       var parts = k.split(sep), ch = false;
       var all = true;
