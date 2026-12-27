@@ -347,6 +347,8 @@
   "يحتاج سطر أوامر": "Nécessite une ligne de commande",
   "يحتاج خادماً": "Nécessite un serveur",
   "عرض {0} من {1} أداة": "Affichage de {0} sur {1} outils",
-  "مفيش نتائج.": "Aucun résultat."
+  "مفيش نتائج.": "Aucun résultat.",
+  "تنبيه: أرشف مالك المستودع المشروع وأصبح للقراءة فقط. لا تعتمد عليه دون التأكد من بديل.": "Attention : le propriétaire du dépôt a archivé le projet, qui est désormais en lecture seule. Ne vous y appuyez pas sans avoir vérifié une alternative.",
+  "تنبيه: آخر تعديل في المستودع كان في {0}. الأفضل البحث عن بديل نشط.": "Attention : la dernière modification du dépôt date du {0}. Mieux vaut chercher une alternative active."
  }
 }
