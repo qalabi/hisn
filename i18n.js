@@ -10,7 +10,7 @@
     "plan.start": "Start with:",
     "plan.tools": "Core tools:",
     "plan.chk": "Check when done:",
-    "foot.legal": "© 2026 Soor · Hisn — All rights reserved. Copying this site, its design or its data, or republishing it without written permission, is not allowed.",
+    "foot.legal": "© 2026 Sur — All rights reserved. Copying this site, its design or its data, or republishing it without written permission, is not allowed.",
     "grp.group": "Masar · group of sites",
     "grp.all": "All group sites →",
     "grp.account": "your account across all sites",
