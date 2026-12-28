@@ -102,6 +102,33 @@ def head_block(page, lang):
     return ''.join(out)
 
 
+
+META_TX = {
+ 'fr': {
+  "27 سؤالاً تخرج بتقرير درجات وخطة عمل يمكن عرضه على عميل أو مستشار.": "27 questions qui aboutissent à un rapport de scores et à un plan d'action à présenter à un client ou à un consultant.",
+  "خط أساس مكتوب لكل طبقة من طبقات الحماية.": "Une base de référence écrite pour chaque couche de protection.",
+  "اختر نوع ما تحميه ثم باقة من ثلاث درجات. أدوات حرة مفتوحة المصدر بترخيصها ورابطها الرسمي، مع خطة نشر وتقرير قابل للطباعة.": "Choisissez ce que vous protégez, puis une formule en trois niveaux. Des outils libres et open source avec leur licence et leur lien officiel, un plan de déploiement et un rapport imprimable.",
+  "تقرير قابل للطباعة للحزمة المختارة.": "Un rapport imprimable pour la formule choisie.",
+  "دليل حادث من ست مراحل وبطاقات لسيناريوهات شائعة.": "Un guide d'incident en six étapes et des fiches pour les scénarios courants.",
+  "تسع مراحل لحماية مؤسسة صغيرة، كل مرحلة بضوابطها وأدواتها المجانية الحقيقية، مع تقييم يخرج تقريراً.": "Neuf étapes pour protéger une petite organisation, chacune avec ses contrôles et ses vrais outils gratuits, et une évaluation qui produit un rapport.",
+  "دليل عربي لأدوات الأمن المجانية ومفتوحة المصدر مرتبة حسب المهمة، مع الرابط الرسمي لكل أداة وما تناسبه ومستوى صعوبتها.": "Un guide des outils de sécurité gratuits et open source, classés par tâche, avec le lien officiel de chaque outil, ce à quoi il convient et son niveau de difficulté.",
+ },
+}
+
+
+def localize_meta(html, lang):
+    table = META_TX.get(lang)
+    if not table:
+        return html
+    def sub(m):
+        v = m.group(2)
+        return m.group(1) + table.get(v, v) + m.group(3)
+    for pat in (r'(<meta name="description" content=")([^"]*)(")',
+                r'(<meta property="og:description" content=")([^"]*)(")',
+                r'(<meta property="og:title" content=")([^"]*)(")'):
+        html = re.sub(pat, sub, html)
+    return html
+
 def fix_head(html, page, lang):
     d = 'rtl' if lang in RTL else 'ltr'
     html = re.sub(r'<html lang="[a-z]+" dir="(?:rtl|ltr)"', '<html lang="%s" dir="%s"' % (lang, d), html, count=1)
@@ -110,6 +137,7 @@ def fix_head(html, page, lang):
     html = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url(page, lang) + m.group(2), html)
     if lang not in ('ar', 'en'):
         html = html.replace('"inLanguage": "ar"', '"inLanguage": "%s"' % lang)
+    html = localize_meta(html, lang)
     return html.replace('</head>', head_block(page, lang) + '</head>', 1)
 
 
