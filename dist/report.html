@@ -37,7 +37,7 @@ function renderReport(){
   if(!s.p){el.innerHTML=L1.empty;return}
   const st=build(s.p,s.o,s.t);
   const ttl=(s.k?(en&&TYPES[s.k].en?TYPES[s.k].en:TYPES[s.k].n):(en&&PROFILES[s.p].en?PROFILES[s.p].en:PROFILES[s.p].n))+(s.t?" · "+(en?"tier ":"باقة ")+(en&&TIERS[s.t].en?TIERS[s.t].en:TIERS[s.t].n):"");
-  const d=new Date().toLocaleDateString(en?"en-GB":"ar-EG-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});
+  const d=new Date().toLocaleDateString(en?"en-GB":"ar-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});
   el.innerHTML="<h1>"+L1.h1+ttl+"</h1><p class=lead>"+L1.date+d+(s.o.length?L1.opts+s.o.map(k=>(en&&OPTIONS[k].en?OPTIONS[k].en:OPTIONS[k].n)).join(sep):"")+"</p><p class=noprint><button onclick=print()>"+L1.print+"</button></p><h2>"+L1.s1+"</h2>"+stackHTML(st)+"<h2>"+L1.s2+"</h2>"+planHTML(st)+"<h2>"+L1.s3+"</h2>"+LAYERS.filter(L=>st[L.id]).map(L=>"<div class=card><h3>"+(en&&L.en?L.en:L.n)+"</h3><ul class=chk>"+((en&&typeof BASELINE_EN!=="undefined"&&BASELINE_EN[L.id])?BASELINE_EN[L.id]:BASELINE[L.id]).map(x=>"<li>"+x+"</li>").join("")+"</ul></div>").join("")+"<h2>"+L1.s4+"</h2>"+RUNBOOK.map(x=>{var t=(en&&x.tEn)?x.tEn:x.t,ss=(en&&x.sEn)?x.sEn:x.s;return "<div class=card><h3>"+t+"</h3><ul class=chk>"+ss.map(y=>"<li>"+y+"</li>").join("")+"</ul></div>"}).join("")+"<p class=note>"+L1.note+"</p>";
 }
 window.soorRerender = renderReport;
