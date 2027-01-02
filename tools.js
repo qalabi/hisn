@@ -42,7 +42,7 @@ function render(){
   });
   var res=$('results');res.textContent='';
   list.forEach(function(t){res.appendChild(card(t))});
-  if(!list.length)res.appendChild(el('p','i',pick('مفيش نتائج.','No results.')));
+  if(!list.length)res.appendChild(el('p','i',pick('لا نتائج.','No results.')));
   $('count').textContent=pick('عرض '+list.length+' من '+data.length+' أداة','Showing '+list.length+' of '+data.length+' tools');
 }
 window.__renderTools=render;

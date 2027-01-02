@@ -216,7 +216,7 @@ function L(ar,en){return document.documentElement.getAttribute('lang')==='en'?en
     if (upB) upB.addEventListener('click', function () {
       var c = creds();
       if (!c.email || c.password.length < 6) { msg('اكتب بريد وكلمة سر ٦ حروف على الأقل', 'bad'); return; }
-      msg('بيعمل الحساب…', '');
+      msg('جارٍ إنشاء الحساب…', '');
       authReq('signup', c).then(function (j) {
         adopt(j, c.email);
         return pull().then(function () { return push(); });
